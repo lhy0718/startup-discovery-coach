@@ -18,8 +18,9 @@ schema: discovery-cycle/v1
 cycle: 1                      # cycle number, starts at 1
 stage: plan                   # discover | value-map | plan | question-check | interviewing | analysis | report | decide | closed
 stage_status: in_progress     # not_started | in_progress | waiting_on_founder | done
-waiting_on_founder: null      # null | answer | criteria_approval | interviews | decision (what is awaited when stage_status is waiting_on_founder)
+waiting_on_founder: []        # list of what is awaited, any of: answer | criteria_approval | interviews | decision (e.g. [interviews, criteria_approval]); [] when nothing is awaited
 completed_stages: [discover, value-map]
+unconfirmed_gates: []         # stages passed on an AI proposal the founder has not confirmed (e.g. [question-check]; see stage-gates)
 item: "One-line summary of the idea"
 segment: "The customer segment being tested in this cycle"
 hypotheses:
@@ -35,7 +36,8 @@ hypotheses:
 interviews:
   done: 0                     # real interviews the founder ran (independent people)
   target: 10
-  by_role: {user: 0, buyer: 0, decision_maker: 0}   # free keys: use the role names from the value map (e.g. admin, influencer, blocker)
+  target_by_role: {user: 6, admin: 3, decision_maker: 1}   # free keys, same role names as by_role; from the validation plan's targets by role
+  by_role: {user: 0, admin: 0, decision_maker: 0}   # free keys: use the role names from the value map (e.g. admin, influencer, blocker)
   practice_only: 0            # AI mock interviews; never counted in done
   synthetic_notes: 0          # synthetic, example, or hypothetical notes the founder supplied; never counted in done
   next_scheduled: null        # date only, no names
@@ -54,9 +56,12 @@ Rules:
 - No personal information: no interviewee names, contact details, company names, or identifying job titles. Use `P1`, `P2` with role and organization size in notes and artifacts.
 - `interviews.done` counts only real interviews the founder ran. Repeat sessions with the same person count once.
 - `by_role` keys are free. Use the role names from the customer value map (`user`, `buyer`, `decision_maker`, and others such as `admin`, `influencer`, or `blocker`). Count each person once, under their main role, so the values add up to `done`.
+- `target_by_role` holds the interview targets by role from the validation plan (`validation-plan`, interview package: targets by role), with the same free role keys as `by_role`; its values add up to `target`. Targets the founder did not give are an AI proposal: say so in the plan and add the `plan` stage to `unconfirmed_gates`. Show progress per role as `by_role` / `target_by_role` (e.g. user 2/6).
 - `criteria_set_on` must be earlier than any real customer result for that hypothesis. Never edit `support_criterion` or `refute_criterion` once a real customer result exists; add a new hypothesis (`H2b`) for the next cycle instead.
-- `criteria_approved: founder` only when the founder explicitly approved the criteria. Criteria the AI proposed without an answer are `ai_default` and labeled `[AI inference] proposal, not approved`; they are not decisions and do not go under `decisions`. A `plan` that ends with `ai_default` criteria adds `Founder approval of decision criteria needed: <hypothesis IDs>` to `open_questions`; the approval is asked for when the first interview results come in, before moving from `interviewing` to `analysis` (see `stage-gates.md`).
-- `waiting_on_founder: decision` is the state at `decide` when the learning report exists but the founder has not explicitly chosen Go, Not yet, pivot, or No-Go: keep `stage: decide` and `stage_status: waiting_on_founder`, record no choice under `decisions`, and do not start the next cycle. You may list the options and their grounds; do not pick one.
+- `criteria_approved: founder` only when the founder explicitly approved the criteria. Criteria the AI proposed without an answer are `ai_default` and labeled `[AI inference] proposal, not approved`; they are not decisions and do not go under `decisions`. A `plan` that ends with `ai_default` criteria adds `Founder approval of decision criteria needed: <hypothesis IDs>` to `open_questions`; the approval is asked for once, when the first real interview results are about to come in, before moving from `interviewing` to `analysis`, and not every turn before that (see `stage-gates.md`). Until it is asked, the pending approval is tracked by that `open_questions` line; when it is asked, add `criteria_approval` to `waiting_on_founder`.
+- `waiting_on_founder` is a list, because more than one thing can be awaited at once (e.g. `[interviews, criteria_approval]` while the founder is interviewing and has not approved the criteria). Add an item when it becomes awaited and remove it once the founder gives it. Set `stage_status: waiting_on_founder` when the current stage cannot move until an item in the list is given.
+- `decision` in `waiting_on_founder` is the state at `decide` when the learning report exists but the founder has not explicitly chosen Go, Not yet, pivot, or No-Go: keep `stage: decide` and `stage_status: waiting_on_founder`, record no choice under `decisions`, and do not start the next cycle. You may list the options and their grounds; do not pick one.
+- `unconfirmed_gates` lists stages that passed on an AI proposal because the founder answered "I don't know" (only the gates `stage-gates.md` allows). Remove a stage once the founder confirms it.
 - Keep refuted hypotheses and earlier cycles' entries; do not delete them.
 - Dates are absolute (YYYY-MM-DD), never "yesterday" or "next week".
 
@@ -65,7 +70,8 @@ Rules:
 A dry run is a stage (usually `analysis` or `report`) run on material that is not customer evidence: synthetic, example, or hypothetical notes the founder supplies, or AI mock interviews. It lets the founder try the process. Rules:
 - Mark the output as a dry run in its first line (e.g. `DRY RUN — synthetic notes, not customer evidence`), and label every item taken from that material `[Synthetic]`.
 - Save it with `-dryrun` before `.md` (e.g. `06-interview-analysis-dryrun.md`) and list it under `artifacts` with a key ending in `_dryrun`, so it never replaces a real output.
-- Change only `interviews.synthetic_notes` (or `practice_only`) and add one log line. Do not change `interviews.done`, `by_role`, any `[Customer evidence]`, any hypothesis `status` or `cycle_judged`, `stage`, `completed_stages`, or the value map and canvas.
+- Change only `interviews.synthetic_notes` (or `practice_only`) and add one log line. The exception is a criteria approval the founder gives during the dry run: record it as usual (`criteria_approved: founder`, a `decisions` entry, the approval line removed from `open_questions`, `criteria_approval` removed from `waiting_on_founder`). Do not change `interviews.done`, `by_role`, any `[Customer evidence]`, any hypothesis `status` or `cycle_judged`, `stage`, `completed_stages`, or the value map and canvas.
+- A dry run does not need approved criteria. Use founder-approved criteria when they exist; otherwise make the practice judgments against the proposed criteria and label each one `[AI inference] criteria not approved`. A dry run does not count as the first interview results, so it does not by itself trigger the approval question.
 - A dry run satisfies no stage gate.
 - Seeing a dry-run result does not freeze criteria, but criteria changed after it are recorded as a new version (see `stage-gates.md`).
 

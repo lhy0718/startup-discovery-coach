@@ -7,9 +7,9 @@ Each stage has an entry gate (what must be true to start it) and an exit gate (w
 | `discover` | None | One-page brief written; founder picked a candidate (`[Founder]`) | — |
 | `value-map` | An idea definition: a one-page brief or a one-paragraph description from the founder | Value map for one segment; 3–5 key hypotheses listed | Ask for a one-paragraph idea description, or go to `discover` |
 | `plan` | A hypothesis list (from the map, the brief, or written now with the founder) | Each hypothesis to test has support and refutation criteria with denominators, `criteria_set_on`, `criteria_approved` (`founder`, or `ai_default` with the approval line in `open_questions`; see "Approved criteria"), and an interview target | Write 5–10 hypotheses with the founder first |
-| `question-check` | A draft question guide | Guide checked, or founder chose to skip | Offer the guide from validation-plan, or skip |
+| `question-check` | A draft question guide | Guide checked, or founder chose to skip (may pass on an AI proposal, marked unconfirmed; see below) | Offer the guide from validation-plan, or skip |
 | `interviewing` | `plan` exit gate passed | Founder says interviews are done or asks for an interim analysis, de-identified notes exist, and the founder has approved the criteria of every hypothesis to judge | Finish the criteria in `plan` first |
-| `analysis` | Criteria set and approved by the founder for every hypothesis to judge (`criteria_set_on` not null, `criteria_approved: founder`) and at least one de-identified note from a real interview | A judgment for every tested hypothesis; canvas change list | No criteria → back to `plan`, or set them now before opening notes and say so in the report. `ai_default` criteria → ask the founder to approve or change them before opening notes (`waiting_on_founder: criteria_approval`). No real notes → update interview progress only, or run a dry run if the founder asks |
+| `analysis` | Criteria set and approved by the founder for every hypothesis to judge (`criteria_set_on` not null, `criteria_approved: founder`) and at least one de-identified note from a real interview | A judgment for every tested hypothesis; canvas change list | No criteria → back to `plan`, or set them now before opening notes and say so in the report. `ai_default` criteria → ask the founder to approve or change them before opening notes (add `criteria_approval` to `waiting_on_founder`); notes that already arrived stay unread until then. No real notes → update interview progress only, or run a dry run if the founder asks (a dry run does not need approved criteria; see "Dry runs") |
 | `report` | At least one analysis in this cycle | Learning report written | Run `analysis` first, or write the report with the gap stated in its limitations section |
 | `decide` | Learning report exists (not a dry run) | Founder explicitly chooses Go, Not yet, pivot, or No-Go | Write the report first |
 
@@ -20,7 +20,7 @@ Each stage has an entry gate (what must be true to start it) and an exit gate (w
 - Going back to an earlier stage within the same cycle is allowed for maps and plans, but hypotheses that already have results keep their criteria (see below).
 
 ## Approved criteria
-Criteria are fixed only when the founder approves them (`criteria_approved: founder`). The `plan` stage may end with AI-proposed criteria (`criteria_approved: ai_default`, labeled `[AI inference] proposal, not approved`, never recorded as a decision); when it does, add `Founder approval of decision criteria needed: <hypothesis IDs>` to `open_questions` before leaving `plan`. Ask for the approval when the first interview results come in, before moving from `interviewing` to `analysis` (an interim analysis included) and before any note is opened; until the founder approves, judge no hypothesis by `ai_default` criteria and set `waiting_on_founder: criteria_approval`. If the founder approves earlier, record it then. The founder may also change the criteria at that point, since no result has been seen yet: update them and `criteria_set_on`.
+Criteria are fixed only when the founder approves them (`criteria_approved: founder`). The `plan` stage may end with AI-proposed criteria (`criteria_approved: ai_default`, labeled `[AI inference] proposal, not approved`, never recorded as a decision); when it does, add `Founder approval of decision criteria needed: <hypothesis IDs>` to `open_questions` before leaving `plan`. Ask for the approval once, when the first real interview results are about to come in (the founder reports a real interview done or says real notes are ready), before moving from `interviewing` to `analysis` (an interim analysis included) and before any note is opened. Do not re-ask it every turn between `plan` and that point, and do not count it against the re-ask limit for other choices. AI mock interviews, synthetic or example notes, and dry runs are not interview results and do not trigger the question. Until the founder approves, judge no hypothesis by `ai_default` criteria for real; when you ask, add `criteria_approval` to `waiting_on_founder` (before that, the `open_questions` line tracks it). If the founder approves earlier, record it then. If real notes arrive before the approval, do not read or judge them: record only that they were received (update `interviews.done` and `by_role`, and add a log line), then ask for the approval. The founder may also change the criteria at that point, since no real result has been seen yet: update them and `criteria_set_on`.
 
 ## Frozen criteria
 Once the first real customer result for a hypothesis has been seen (an interim analysis of real interview notes, or the founder describing what real interviewees said or did), its `support_criterion` and `refute_criterion` are frozen.
@@ -29,10 +29,25 @@ Once the first real customer result for a hypothesis has been seen (an interim a
 - If the founder insists on judging this cycle's results by new criteria, report both, clearly labeled, with the pre-set criteria's judgment as the official one.
 
 ## Dry runs
-A dry run (a stage run on synthetic, example, or hypothetical notes, or on AI mock interviews; see `state-format.md`) satisfies no entry or exit gate. It does not complete `analysis` or `report`, does not open `decide`, and does not change `stage` or `completed_stages`.
+A dry run (a stage run on synthetic, example, or hypothetical notes, or on AI mock interviews; see `state-format.md`) satisfies no entry or exit gate. It does not complete `analysis` or `report`, does not open `decide`, and does not change `stage` or `completed_stages`. It does not need approved criteria: it uses founder-approved criteria when they exist, and otherwise labels each practice judgment `[AI inference] criteria not approved`. If the founder approves the criteria during a dry run, record the approval as usual.
+
+## Gates that need the founder's confirmation
+These gates never pass on an AI proposal or on "I don't know"; the stage stays open (or waits, with the item in `waiting_on_founder`) until the founder gives it:
+- `discover` exit: the founder picks the candidate.
+- `value-map` exit: the founder picks the first segment.
+- `interviewing` exit: the founder says the interviews are done or asks for an interim analysis.
+- `analysis` entry: the founder approves the criteria of every hypothesis to judge (`criteria_approved: founder`).
+- `decide` exit: the founder chooses Go, Not yet, pivot, or No-Go.
+
+## Gates that may pass on an AI proposal
+These may pass on the AI's suggestion when the founder answers "I don't know", but are recorded as `AI proposal, founder not confirmed` (listed in `unconfirmed_gates` and in the log line) until the founder confirms them:
+- `question-check`: whether to run the check, or to check versus skip.
+- `plan` exit: `ai_default` criteria (with the approval line in `open_questions`) and AI-proposed interview targets (`target`, `target_by_role`). The criteria still need the founder's approval at the `analysis` entry gate.
+
+When the founder confirms an unconfirmed gate, remove it from `unconfirmed_gates` (`plan` leaves the list once the founder has approved the criteria and confirmed the targets). If they choose differently, follow their choice from that point; outputs made on the proposal stay, marked as such.
 
 ## Waiting on the founder at `decide`
-If the learning report exists but the founder has not explicitly chosen, keep `stage: decide` with `stage_status: waiting_on_founder` and `waiting_on_founder: decision`. Record no choice and do not start the next cycle. You may restate the options and their grounds; do not pick one, and ask again in the next turn.
+If the learning report exists but the founder has not explicitly chosen, keep `stage: decide` with `stage_status: waiting_on_founder` and `decision` in `waiting_on_founder`. Record no choice and do not start the next cycle. You may restate the options and their grounds; do not pick one. Ask again within the re-ask limit in `SKILL.md` ("Asking again"); after that, keep waiting and restate the choice only when the founder returns to it.
 
 ## Between cycles
 | Founder's choice at `decide` | Next |

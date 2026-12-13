@@ -34,7 +34,7 @@ Carry over each judgment exactly as made by the criteria set before that cycle b
 |---|---|---|---|
 | 8 practitioner interviews | External customer evidence `[Customer evidence]` | Problem frequency and current spending | Whether they would buy our product |
 | 92% accuracy in internal demo | Internal evidence | The technology works under lab conditions | Performance in the customer's field, demand |
-| AI mock interviews | Internal evidence `[AI inference]` | Question practice | Not a customer fact of any kind |
+| AI mock interviews, synthetic or example notes | Not evidence `[Synthetic]` | Question and process practice | Not a customer fact of any kind |
 
 ## 5. Technology risk and market risk
 

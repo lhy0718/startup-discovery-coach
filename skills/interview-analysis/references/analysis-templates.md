@@ -32,8 +32,13 @@ Distinguish `No information` from `Did not mention the problem`. The first means
 |---|---|---|---|
 | Strong pain | Describes the pain as a specific event | Has already spent money (tools, outsourcing, staff), built their own workaround, or spends time on it repeatedly | Past behavior |
 | Moderate pain | Describes the pain as a specific event | Has looked for other ways but has not spent money or time | Statement of past behavior |
+| Weak pain | Describes the pain as a specific event | Took no action to solve it (only lost time or money because of it) | Statement of past behavior |
 | Weak pain | Says it is inconvenient (in general terms) | Took no action to solve it | Opinion |
 | No pain | Says it is not a problem when asked / never mentions it | — | Counterexample |
+
+**Loss is not action.** Keep two kinds of cost apart:
+- *Loss caused by the problem*: what the problem cost them (e.g. a re-run experiment and its reagents, a lost half day, a late report). It shows severity; record it under "Result" in the note. On its own it does not raise the strength above `Weak pain`.
+- *Spending to solve it*: money or time they chose to put into dealing with the problem (buying or subscribing to a tool, outsourcing, assigning staff, building a spreadsheet or script, a substitute method they keep using). This is the action that makes `Strong pain`; looking for options without spending makes `Moderate pain`.
 
 Rate the strength for one participant on one hypothesis, and at the pattern stage count the number of people at each strength, with a denominator.
 

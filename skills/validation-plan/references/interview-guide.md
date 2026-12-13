@@ -16,6 +16,8 @@ Which of [proposed times] works best for you? I'll write up the conversation wit
 
 Each question asks one thing about something that already happened. Probes in parentheses are notes for the interviewer, to use one at a time if the answer is thin.
 
+When you write the guide in another language, keep each question in a who/what/how/when form. In Korean, for example, endings such as "~있을까요?" or "~있나요?" turn an open question into a yes/no question: write "꼭 물어봤어야 할 것은 무엇인가요?" rather than "더 물어봤어야 할 게 있을까요?", and "더 이야기해 볼 만한 분은 누구인가요?" rather than "이야기해 볼 만한 분이 있나요?" (more in `question-check`, `references/question-rules.md`).
+
 1. **Introduction and consent (2 min)**: purpose, duration, consent to recording and notes, de-identified write-up. (Consent requests are permission checks, not discovery questions.)
 2. **Role and work (5 min)**
    - What are you responsible for in your current role?
@@ -38,8 +40,8 @@ Each question asks one thing about something that already happened. Probes in pa
 6. **Checking for disconfirmation (2 min)**
    - Tell me about a time you decided to just live with this problem.
 7. **Closing (2 min)**
-   - What should I have asked you that I didn't?
-   - Who else would be worth talking to about this?
+   - What is the one thing I should have asked you but didn't? (Korean: 제가 여쭤보지 못한 것 중에 꼭 물어봤어야 할 것은 무엇인가요?)
+   - Who else would be worth talking to about this? (Korean: 이 일에 대해 더 이야기해 볼 만한 분은 누구인가요?)
    - Ask whether you may contact the interviewee again later (a permission check, not a discovery question).
 
 Handle product explanations and demos after this question guide is finished, as a separate hypothesis (solution fit).

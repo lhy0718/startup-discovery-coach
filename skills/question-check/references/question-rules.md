@@ -28,7 +28,16 @@ A numbered rewrite (①, ②, …) is a set of separate questions, asked one at 
 3. Existing alternatives (current solution, time and money spent, decision and approval path)
 4. (Optional, separate) Reaction to the solution — treat it as a hypothesis distinct from the problem hypothesis.
 
-At the close, include questions that ask what was missed and find the next person, such as "What should I have asked you that I didn't?" and "Who else would be worth talking to about this?"
+At the close, include questions that ask what was missed and find the next person, in a what/who form rather than a yes/no form, such as "What should I have asked you that I didn't?" and "Who else would be worth talking to about this?" Keep that form when translating (see below).
+
+## Language notes (when writing or translating questions)
+An open question in one language can turn into a yes/no question in another. In Korean, for example, polite endings such as "~있을까요?" or "~있나요?" ("is there…?") invite a one-word "yes" or "no". Build the sentence around 누가 (who), 무엇을 (what), 어떻게 (how), or 언제 (when) instead, and judge the translated wording, not the source wording.
+
+| Yes/no form | Open form |
+|---|---|
+| 제가 여쭤보지 못한 것 중에 더 물어봤어야 할 게 있을까요? | 제가 여쭤보지 못한 것 중에 꼭 물어봤어야 할 것은 무엇인가요? |
+| 이 일에 대해 이야기해 볼 만한 다른 분이 있나요? | 이 일에 대해 더 이야기해 볼 만한 분은 누구인가요? |
+| 최근에 그런 문제가 있었나요? | 최근에 그런 문제가 생겼을 때 어떻게 하셨는지 처음부터 말씀해 주세요. |
 
 ## References (principles only; no text copied)
 - Teresa Torres, story-based interviews: https://www.producttalk.org/story-based-customer-interviews/
