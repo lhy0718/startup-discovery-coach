@@ -19,7 +19,7 @@ Define the customer segment by shared work, the conditions under which the probl
 | Execution cost | How much time and money does the first test take? | A low-cost pretotype is possible within a month |
 | Scalability | Is there a path to grow beyond the first segment? | Adjacent segments or regions are clear |
 
-- Attach a source label (`[Founder]`/`[AI inference]`/`[Public source]`/`[Customer evidence]`) to each score.
+- Attach a source label (`[Founder]`/`[AI inference]`/`[Public source]`/`[Customer evidence]`/`[Synthetic]`) to each score.
 - Mark any score based only on `[AI inference]` as "unconfirmed" and add it to the list of hypotheses to test.
 - Look at **fatal weaknesses** (e.g. accessibility 1, ability to pay 1) before the total. If any criterion scores 1, recheck the reason with a disconfirming question.
 

@@ -13,13 +13,14 @@ Reply in the language the user writes in (e.g. answer a Korean user in Korean). 
 ## Questions and non-interactive hosts
 - Ask 1–3 questions per message. If a choice tool such as AskUserQuestion is available, use it for multiple-choice questions; if not (a messenger or chat-thread bot, a scheduled or non-interactive agent), ask a numbered list the founder can answer by number, and ask open questions in plain text.
 - If the founder may not answer right away, do one piece of work per turn and end with one line starting `Next needed:`. While waiting, do not make up the founder's answers, customer evidence, or decisions.
+- If the founder answers "I don't know": for a question of fact (how often, how much, who), record it as an open question and continue; for a choice or approval (which candidate, segment, or criteria), you may continue with your suggestion labeled `[AI inference] proposal, not approved`, but do not record it as a decision or approval, and ask again in the next turn.
 - When files can be written, save long outputs to a file and reply with a short summary and the path.
 - Paths written as `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/...` point to other skills in this plugin. If `${CLAUDE_PLUGIN_ROOT}` is not set (e.g. the skill folders were copied into a bot's or agent's skills directory), resolve them as `../<skill>/...` relative to this skill's folder.
 - If the founder is following the full cycle (a `discovery-cycle/state.md` file or a pasted cycle state block exists), save the cycle state as described in the `discovery-cycle` skill when this stage finishes.
 
 ## Principles
-1. **Evidence labels**: `[Founder]` `[AI inference]` `[Public source]` `[Customer evidence]`. Attach them to every claim in the report.
-2. **Do not mix internal evidence with external customer evidence**: group internal demos, simulations, benchmarks, AI mock interviews, and in-team use separately as `internal evidence`. These may be evidence that the technology works, but they are not evidence that customers want it or will pay for it.
+1. **Evidence labels**: `[Founder]` `[AI inference]` `[Public source]` `[Customer evidence]` `[Synthetic]`. Attach them to every claim in the report.
+2. **Do not mix internal evidence with external customer evidence**: group internal demos, simulations, benchmarks, AI mock interviews, and in-team use separately as `internal evidence`. A report built only from `[Synthetic]` notes is a dry run: say so at the top, and do not treat it as a cycle's learning report. These may be evidence that the technology works, but they are not evidence that customers want it or will pay for it.
 3. **Always write the denominator**: "n of N people", "n of N experiments".
 4. **Keep negative results**: do not delete refuted hypotheses, failed experiments, or abandoned customer segments; keep them in the report. They are most of the learning.
 5. **Do not retroactively change decision criteria**: carry over each experiment's result exactly as judged by the criteria set before that experiment.

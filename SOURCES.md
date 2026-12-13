@@ -1,6 +1,6 @@
 # Source table (SOURCES)
 
-This repository was written independently from the public sources below only, without using TeX-Corps or I-Corps curricula or course materials. No text, diagrams, sample dialogues, or checklists were copied from the sources; the concepts were rewritten in our own words. Content not listed in the table (the four evidence labels, the evidence-strength ladder, the denominator rule, the question-judgment examples, and the various table templates) was created in this repository.
+This repository was written independently from the public sources below only, without using TeX-Corps or I-Corps curricula or course materials. No text, diagrams, sample dialogues, or checklists were copied from the sources; the concepts were rewritten in our own words. Content not listed in the table (the evidence labels, the evidence-strength ladder, the denominator rule, the question-judgment examples, and the various table templates) was created in this repository.
 
 Checked on: 2026-12-13 (every link was opened and checked directly on that date)
 
@@ -53,4 +53,6 @@ No material carrying NonCommercial (NC) or NoDerivatives (ND) terms was used. Fo
 | discovery-cycle/SKILL.md, references/stage-gates.md | Running discovery as repeated loops of hypothesis → test → learn, with a decision point at the end of each loop | S1, S7 | All rights reserved | Concept only; stage list and gate conditions written by us |
 | discovery-cycle/references/stage-gates.md frozen criteria | Fixing decision criteria before seeing results | S6 | All rights reserved | Concept only; the "new hypothesis instead of edited criteria" rule is ours |
 | discovery-cycle/references/state-format.md | Saving and resuming work state (file, project memory, pasteable block) | (original, general software concept) | CC BY 4.0 | — |
-| "Questions and non-interactive hosts" section in every SKILL.md | Numbered-question fallback, one piece per turn, relative-path fallback for copied skill folders | (original, general concept) | MIT | — |
+| discovery-cycle/SKILL.md, references/state-format.md, references/stage-gates.md dry runs and `[Synthetic]` label | Keeping trial runs on made-up data apart from real results | (original, general concept) | MIT/CC BY 4.0 | — |
+| discovery-cycle/SKILL.md, references/stage-gates.md, validation-plan/SKILL.md criteria approval (`criteria_approved`) | Criteria count only once the owner of the decision signs off | (original, general concept) | MIT/CC BY 4.0 | — |
+| "Questions and non-interactive hosts" section in every SKILL.md | Numbered-question fallback, one piece per turn, relative-path fallback for copied skill folders, handling "I don't know" answers | (original, general concept) | MIT | — |

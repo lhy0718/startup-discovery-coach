@@ -26,7 +26,7 @@
 3. Existing alternatives (current solution, time and money spent, decision and approval path)
 4. (Optional, separate) Reaction to the solution — treat it as a hypothesis distinct from the problem hypothesis.
 
-At the close, include questions that ask what was missed and find the next person, such as "Is there anything I should have asked but didn't?" and "Could you introduce me to someone else worth talking to about this?"
+At the close, include questions that ask what was missed and find the next person, such as "What should I have asked you that I didn't?" and "Who else would be worth talking to about this?"
 
 ## References (principles only; no text copied)
 - Teresa Torres, story-based interviews: https://www.producttalk.org/story-based-customer-interviews/

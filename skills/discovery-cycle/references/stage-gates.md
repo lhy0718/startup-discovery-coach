@@ -6,12 +6,12 @@ Each stage has an entry gate (what must be true to start it) and an exit gate (w
 |---|---|---|---|
 | `discover` | None | One-page brief written; founder picked a candidate (`[Founder]`) | — |
 | `value-map` | An idea definition: a one-page brief or a one-paragraph description from the founder | Value map for one segment; 3–5 key hypotheses listed | Ask for a one-paragraph idea description, or go to `discover` |
-| `plan` | A hypothesis list (from the map, the brief, or written now with the founder) | Each hypothesis to test has support and refutation criteria with denominators, `criteria_set_on`, and an interview target | Write 5–10 hypotheses with the founder first |
+| `plan` | A hypothesis list (from the map, the brief, or written now with the founder) | Each hypothesis to test has support and refutation criteria with denominators, `criteria_set_on`, `criteria_approved` (`founder`, or `ai_default` to be approved before any result is looked at), and an interview target | Write 5–10 hypotheses with the founder first |
 | `question-check` | A draft question guide | Guide checked, or founder chose to skip | Offer the guide from validation-plan, or skip |
 | `interviewing` | `plan` exit gate passed | Founder says interviews are done or asks for an interim analysis, and de-identified notes exist | Finish the criteria in `plan` first |
-| `analysis` | Criteria set for every hypothesis to judge (`criteria_set_on` not null) and at least one de-identified note | A judgment for every tested hypothesis; canvas change list | No criteria → back to `plan`, or set them now before opening notes and say so in the report. No notes → update interview progress only |
+| `analysis` | Criteria set and approved by the founder for every hypothesis to judge (`criteria_set_on` not null, `criteria_approved: founder`) and at least one de-identified note from a real interview | A judgment for every tested hypothesis; canvas change list | No criteria → back to `plan`, or set them now before opening notes and say so in the report. `ai_default` criteria → ask the founder to approve or change them before opening notes (`waiting_on_founder: criteria_approval`). No real notes → update interview progress only, or run a dry run if the founder asks |
 | `report` | At least one analysis in this cycle | Learning report written | Run `analysis` first, or write the report with the gap stated in its limitations section |
-| `decide` | Learning report exists | Founder explicitly chooses Go, Not yet, pivot, or No-Go | Write the report first |
+| `decide` | Learning report exists (not a dry run) | Founder explicitly chooses Go, Not yet, pivot, or No-Go | Write the report first |
 
 ## Allowed jumps
 - The founder may start at any stage whose entry gate passes (e.g. they already have a brief → start at `value-map`; they already have notes and criteria → start at `analysis`). Mark skipped stages as `skipped` in the log, not as done.
@@ -19,10 +19,20 @@ Each stage has an entry gate (what must be true to start it) and an exit gate (w
 - Interim analysis during `interviewing` is allowed once notes exist. Say up front that with fewer than 3 notes most judgments will be `Inconclusive`, and return to `interviewing` afterwards.
 - Going back to an earlier stage within the same cycle is allowed for maps and plans, but hypotheses that already have results keep their criteria (see below).
 
+## Approved criteria
+Criteria are fixed only when the founder approves them (`criteria_approved: founder`). If the founder has not answered, the AI may propose criteria so the plan can go on; record them as `criteria_approved: ai_default`, label them `[AI inference] proposal, not approved`, and do not list them as a decision. If a hypothesis is `ai_default`, ask the founder to approve or change its criteria again before the first interview result is looked at. Changing criteria at that point, before any result has been seen, is allowed: update them and `criteria_set_on`. If the founder still does not answer, set `waiting_on_founder: criteria_approval` and do not judge that hypothesis.
+
 ## Frozen criteria
-Once any result for a hypothesis has been seen (an interim analysis, or the founder describing outcomes), its `support_criterion` and `refute_criterion` are frozen.
+Once the first real customer result for a hypothesis has been seen (an interim analysis of real interview notes, or the founder describing what real interviewees said or did), its `support_criterion` and `refute_criterion` are frozen.
+- Results that are not customer evidence (AI mock interviews, synthetic or example notes, dry runs) do not freeze the criteria. But if the criteria are changed after seeing such a result, do not edit them in place: record the changed version as a new hypothesis (`H1` → `H1b`) with its own `criteria_set_on` and `criteria_approved`, and set the original's `status: superseded` and `superseded_by: H1b`. Because no real result exists yet, `H1b` can be tested in this cycle.
 - If the founder asks to change them: explain that changing criteria after seeing results makes the judgment meaningless, keep the original criteria and judgment, and add the new version as a separate hypothesis (`H2b`) with its own criteria for the next cycle.
 - If the founder insists on judging this cycle's results by new criteria, report both, clearly labeled, with the pre-set criteria's judgment as the official one.
+
+## Dry runs
+A dry run (a stage run on synthetic, example, or hypothetical notes, or on AI mock interviews; see `state-format.md`) satisfies no entry or exit gate. It does not complete `analysis` or `report`, does not open `decide`, and does not change `stage` or `completed_stages`.
+
+## Waiting on the founder at `decide`
+If the learning report exists but the founder has not explicitly chosen, keep `stage: decide` with `stage_status: waiting_on_founder` and `waiting_on_founder: decision`. Record no choice and do not start the next cycle. You may restate the options and their grounds; do not pick one, and ask again in the next turn.
 
 ## Between cycles
 | Founder's choice at `decide` | Next |

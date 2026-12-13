@@ -70,6 +70,7 @@ Sensitivity: range when price ±50% and conversion rate ±50%
 - Do not use an industry report figure as is for the total market.
 - Do not double-count overlapping adjacent markets.
 - Do not stretch customer lifetime value out from early data. All numbers are estimates, not customer evidence.
+- If an assumption has no grounds (no founder statement and no public source), do not make up a number for it. Leave the formula with that slot empty (e.g. `Annual price: [on hold — no grounds yet]`), put the total on hold, and add the missing assumption to the open questions.
 
 ## References
 - The Jobs to be Done concept: Clayton Christensen et al., "Know Your Customers' Jobs to Be Done", HBR (2016) https://hbr.org/2016/09/know-your-customers-jobs-to-be-done

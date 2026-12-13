@@ -5,7 +5,7 @@
 Idea name (working title):
 Reporting period:              (e.g. 2026-10-01 to 2026-11-15, 3 cycles)
 Date / version:
-Independent customers met:     N in total (users a, payers b, decision-makers c)
+Independent customers met:     N in total (by role, e.g. users a, payers b, decision-makers c, other roles d)
 Number of experiments:         N (n interviews, m other experiments)
 ```
 

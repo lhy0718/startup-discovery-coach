@@ -13,13 +13,14 @@ Reply in the language the user writes in (e.g. answer a Korean user in Korean). 
 ## Questions and non-interactive hosts
 - Ask 1–3 questions per message. If a choice tool such as AskUserQuestion is available, use it for multiple-choice questions; if not (a messenger or chat-thread bot, a scheduled or non-interactive agent), ask a numbered list the founder can answer by number, and ask open questions in plain text.
 - If the founder may not answer right away, do one piece of work per turn and end with one line starting `Next needed:`. While waiting, do not make up the founder's answers, customer evidence, or decisions.
+- If the founder answers "I don't know": for a question of fact (how often, how much, who), record it as an open question and continue; for a choice or approval (which candidate, segment, or criteria), you may continue with your suggestion labeled `[AI inference] proposal, not approved`, but do not record it as a decision or approval, and ask again in the next turn.
 - When files can be written, save long outputs to a file and reply with a short summary and the path.
 - Paths written as `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/...` point to other skills in this plugin. If `${CLAUDE_PLUGIN_ROOT}` is not set (e.g. the skill folders were copied into a bot's or agent's skills directory), resolve them as `../<skill>/...` relative to this skill's folder.
 - If the founder is following the full cycle (a `discovery-cycle/state.md` file or a pasted cycle state block exists), save the cycle state as described in the `discovery-cycle` skill when this stage finishes.
 
 ## Core principles
 - Customer discovery is about disconfirming hypotheses and understanding the customer's work, not selling.
-- Evidence labels: `[Founder]` `[AI inference]` `[Public source]` `[Customer evidence]`. Use AI for finding targets, checking questions, mock practice, and structuring notes, but **never count AI output as evidence of customer demand or willingness to pay.**
+- Evidence labels: `[Founder]` `[AI inference]` `[Public source]` `[Customer evidence]` `[Synthetic]` (synthetic, example, or hypothetical material, including AI mock interviews; never evidence). Use AI for finding targets, checking questions, mock practice, and structuring notes, but **never count AI output as evidence of customer demand or willingness to pay.**
 - Evidence-strength ladder (weak → strong): internal estimates and AI simulation → customers' statements about past behavior → observation and work artifacts → time investment and pilot agreement → actual use and repeat use → payment and renewal. Note which rung of evidence each experiment in the plan is aiming for.
 - Separate activity volume (number of interviews) from validation results (cases, behavior, paid conversion).
 
@@ -32,16 +33,17 @@ Collect hypotheses from the conversation, the one-page brief, the canvas, a past
 Sort each hypothesis by risk type (customer problem / market and purchasing / technical implementation / profitability and operating cost / regulation and adoption), and rank by **business criticality × lack of evidence**. Test the top three first.
 
 ### 3. Experiment cards (for each top hypothesis)
-Follow the format in `references/experiment-patterns.md`. **Set the support and refutation criteria, with denominators, before the experiment**, and state explicitly that the criteria will not be changed after seeing the results. `interview-analysis` later uses these criteria as is for its judgments.
+Follow the format in `references/experiment-patterns.md`. **Set the support and refutation criteria, with denominators, before the experiment**, and state explicitly that the criteria will not be changed after seeing the first real customer result. `interview-analysis` later uses these criteria as is for its judgments.
+- **The founder approves the criteria.** Criteria are fixed only when the founder approves them; record this as `criteria_approved: founder` (state fields in the `discovery-cycle` skill). If the founder has not answered or says they don't know, you may write proposed criteria so the plan can go on, label them `[AI inference] proposal, not approved`, and record `criteria_approved: ai_default`. A proposal is not a decision: do not list it under the founder's decisions. Before any interview result is looked at, ask the founder again to approve or change `ai_default` criteria; until they approve, do not judge any hypothesis by them.
 
 ### 4. Customer interview package
 Build it following `references/interview-guide.md`.
-- Target conditions and a diversification plan (to avoid bias toward acquaintances and already-friendly users), targets by role (user/buyer/decision-maker)
+- Target conditions and a diversification plan (to avoid bias toward acquaintances and already-friendly users), targets by role (the roles from the value map, e.g. user/buyer/decision-maker, plus any others such as admin or blocker)
 - A draft recruiting message (stating that the purpose is to learn, not to sell)
 - A 20–30-minute question guide (non-leading, centered on past facts, product explanation handled separately after problem exploration). If the founder has written their own draft, check it first with the `question-check` skill.
 - Consent wording for recording and use of information
 - An interview note template and a per-hypothesis tally sheet
-If wanted, Claude can play the customer for **mock interview practice**. State explicitly that this practice output is an `[AI inference]` practice record and not evidence.
+If wanted, Claude can play the customer for **mock interview practice**. State explicitly that this practice output is a `[Synthetic]` practice record and not evidence.
 
 ### 5. Pretotype, MVP, and pricing experiments (only for the hypotheses that need them)
 Design these only for hypotheses that come after the problem has been somewhat confirmed. Technique selection and cautions are in `references/experiment-patterns.md`. Design them so they do not mislead or amount to false selling (for Wizard of Oz, disclose when needed that a person handles it; take payment only within what you can actually deliver).
@@ -52,7 +54,7 @@ Design these only for hypotheses that come after the problem has been somewhat c
 - When a cycle (2–4 weeks) ends, use `learning-report` to put together a learning report and the grounds for a Go / No-Go / Not yet decision.
 
 ## Outputs
-Hypothesis priority table, experiment cards, interview package (targets, recruiting, question guide, consent, note template), experiment designs, weekly plan. Create documents the founder will keep using in whatever document format the session supports, and note templates and tally sheets in a table format (e.g. a Sheets artifact). When files can be written, save the hypotheses and experiment cards, with their pre-set criteria and the date they were set, as `discovery-cycle/03-validation-plan.md`.
+Hypothesis priority table, experiment cards, interview package (targets, recruiting, question guide, consent, note template), experiment designs, weekly plan. When files can be written, save them as files in the working folder first: the hypotheses and experiment cards, with their pre-set criteria, the date they were set, and who approved them, as `discovery-cycle/03-validation-plan.md`, and note templates and tally sheets as Markdown tables in the same file or next to it. If the host also provides a document or spreadsheet tool, you may put a copy there too.
 
 ## Do not
 - Do not put questions like "Would you use it?" or "How much would you pay?" in the question guide.

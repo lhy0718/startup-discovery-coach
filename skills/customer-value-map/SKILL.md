@@ -13,12 +13,13 @@ Reply in the language the user writes in (e.g. answer a Korean user in Korean). 
 ## Questions and non-interactive hosts
 - Ask 1–3 questions per message. If a choice tool such as AskUserQuestion is available, use it for multiple-choice questions; if not (a messenger or chat-thread bot, a scheduled or non-interactive agent), ask a numbered list the founder can answer by number, and ask open questions in plain text.
 - If the founder may not answer right away, do one piece of work per turn and end with one line starting `Next needed:`. While waiting, do not make up the founder's answers, customer evidence, or decisions.
+- If the founder answers "I don't know": for a question of fact (how often, how much, who), record it as an open question and continue; for a choice or approval (which candidate, segment, or criteria), you may continue with your suggestion labeled `[AI inference] proposal, not approved`, but do not record it as a decision or approval, and ask again in the next turn.
 - When files can be written, save long outputs to a file and reply with a short summary and the path.
 - Paths written as `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/...` point to other skills in this plugin. If `${CLAUDE_PLUGIN_ROOT}` is not set (e.g. the skill folders were copied into a bot's or agent's skills directory), resolve them as `../<skill>/...` relative to this skill's folder.
 - If the founder is following the full cycle (a `discovery-cycle/state.md` file or a pasted cycle state block exists), save the cycle state as described in the `discovery-cycle` skill when this stage finishes.
 
 ## Evidence labels (required in every cell)
-`[Founder]` founder statement · `[AI inference]` Claude's inference · `[Public source]` public source with a link · `[Customer evidence]` real customer behavior or statements
+`[Founder]` founder statement · `[AI inference]` Claude's inference · `[Public source]` public source with a link · `[Customer evidence]` real customer behavior or statements · `[Synthetic]` synthetic, example, or hypothetical material (never evidence)
 Validation status: `Untested` / `Partly supported` / `Refuted`. Do not give `Partly supported` or higher without customer evidence. Always write customer counts with a denominator (e.g. 5 of the 7 people interviewed).
 
 If the user asks for it by the name of a specific commercial canvas, tell them in one line that this skill does not reproduce that template and organizes the result as the customer value map below instead.
@@ -31,8 +32,9 @@ If the user asks for it by the name of a specific commercial canvas, tell them i
 
 ### 1. Customer segments and roles
 - Split 2–4 candidate customer segments by shared work, the conditions under which the problem occurs, existing alternatives, and purchasing conditions.
-- In each segment, separate at least **the person who uses it**, **the person who pays**, and **the person who decides to adopt it**. One person can do all three (individual customers), or they can differ in an organization. Also ask whether anyone else can block adoption (e.g. security or legal review). For each role, write separately what they want and why they might object.
+- In each segment, separate at least **the person who uses it** (`user`), **the person who pays** (`buyer`), and **the person who decides to adopt it** (`decision_maker`). One person can do all three (individual customers), or they can differ in an organization. Also ask whether anyone else shapes or can block adoption, and name those roles freely (e.g. `admin` who runs it day to day, `influencer` whose opinion sways the choice, `blocker` such as security or legal review). For each role, write separately what they want and why they might object. Use the same role names for interview counts by role.
 - Ask the founder "Which of these roles have you met in person?" and label the answer `[Founder]`.
+- Ask the founder to pick the one segment to map first. This is a working choice so the map can start; the final first segment is chosen with the comparison table in step 5.
 
 ### 2. Customer value map (separately for each segment)
 Follow `references/value-map-guide.md`. Sort jobs, pains, and gains by importance, frequency, and severity, and keep in the value link table **only the offerings linked to high-priority pains and gains**. Move features that link to nothing to "on hold".

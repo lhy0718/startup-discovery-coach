@@ -26,7 +26,7 @@ After installing, start a new session and ask something like "Help me find a sta
 
 ## Flow
 
-0. **discovery-cycle** (guide skill): Leads the whole cycle below, in one conversation or across many conversations and days. Each time, it loads the saved state, shows the current stage, what is done, the next step, and what is blocking (e.g. interviews 7/10), runs the next stage's skill, and saves the state again. It enforces stage gates: no interview analysis before decision criteria are set, no analysis without interview notes, and no changing criteria after results (the change becomes a new hypothesis for the next cycle). While the founder is interviewing, it only tracks progress; AI mock interviews are logged as practice and never counted.
+0. **discovery-cycle** (guide skill): Leads the whole cycle below, in one conversation or across many conversations and days. Each time, it loads the saved state, shows the current stage, what is done, the next step, and what is blocking (e.g. interviews 7/10), runs the next stage's skill, and saves the state again. It enforces stage gates: no interview analysis before the founder has approved the decision criteria, no analysis without interview notes, and no changing criteria after the first real customer result (the change becomes a new hypothesis for the next cycle). While the founder is interviewing, it only tracks progress; AI mock interviews and synthetic or example notes are logged separately and never counted. They can be tried in a dry run, which is marked as such and passes no stage gate.
    - e.g. "Start a full discovery cycle", "Where am I in the cycle?", "Let's continue my startup validation"
 1. **discover-idea**: Asks about the founder's technology, experience, and constraints, finds customer problems, researches public sources, builds 3–5 idea candidates, narrows them with disconfirming questions, and writes a one-page brief.
    - e.g. "Help me find a startup idea based on my technology"
@@ -43,10 +43,11 @@ After installing, start a new session and ask something like "Help me find a sta
 
 ## Shared rules
 
-- **Evidence labels**: `[Founder]` founder statement, `[AI inference]` AI inference, `[Public source]` public source (with link), `[Customer evidence]` real customer behavior or statements.
+- **Evidence labels**: `[Founder]` founder statement, `[AI inference]` AI inference, `[Public source]` public source (with link), `[Customer evidence]` real customer behavior or statements, `[Synthetic]` synthetic, example, or hypothetical material used only for dry runs (never evidence).
 - AI inference, mock interviews in which the AI plays the customer, and internal demos or simulations never count as evidence of customer demand.
 - Patterns are always written with a denominator (e.g. 7 of the 10 people interviewed).
-- Decision criteria are set before seeing results and are not changed after seeing them.
+- Decision criteria are set before seeing results, are fixed only when the founder approves them, and are not changed after seeing real customer results.
+- When the founder says "I don't know", a question of fact becomes an open question; for a choice or approval the AI may go on with a proposal labeled `[AI inference] proposal, not approved`, which is never recorded as a decision.
 - Refuted hypotheses and failed experiments are kept, not deleted.
 - Interview notes contain no personal information such as names or contact details.
 

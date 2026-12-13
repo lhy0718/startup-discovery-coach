@@ -18,6 +18,7 @@ schema: discovery-cycle/v1
 cycle: 1                      # cycle number, starts at 1
 stage: plan                   # discover | value-map | plan | question-check | interviewing | analysis | report | decide | closed
 stage_status: in_progress     # not_started | in_progress | waiting_on_founder | done
+waiting_on_founder: null      # null | answer | criteria_approval | interviews | decision (what is awaited when stage_status is waiting_on_founder)
 completed_stages: [discover, value-map]
 item: "One-line summary of the idea"
 segment: "The customer segment being tested in this cycle"
@@ -26,14 +27,17 @@ hypotheses:
     statement: "[Segment] faces [problem] in [situation] at [frequency], and currently spends [cost] on [alternative]."
     support_criterion: "e.g. at least 6 of 10 practitioners describe a case in the last 30 days and already spend money or time on a workaround"
     refute_criterion: "e.g. 3 or fewer of 10 describe a recent case"
-    criteria_set_on: 2026-12-13   # null until set; must be set before any result is seen
-    status: untested               # untested | testing | supported | refuted | inconclusive
+    criteria_set_on: 2026-12-13   # null until set; must be set before any real customer result is seen
+    criteria_approved: founder     # founder | ai_default | null; only founder-approved criteria can be used for a judgment
+    status: untested               # untested | testing | supported | refuted | inconclusive | superseded
+    superseded_by: null            # e.g. H1b, when the criteria were changed before any real result (see stage-gates)
     cycle_judged: null             # cycle in which it was judged
 interviews:
   done: 0                     # real interviews the founder ran (independent people)
   target: 10
-  by_role: {user: 0, buyer: 0, decision_maker: 0}
+  by_role: {user: 0, buyer: 0, decision_maker: 0}   # free keys: use the role names from the value map (e.g. admin, influencer, blocker)
   practice_only: 0            # AI mock interviews; never counted in done
+  synthetic_notes: 0          # synthetic, example, or hypothetical notes the founder supplied; never counted in done
   next_scheduled: null        # date only, no names
 artifacts:                    # paths or links to stage outputs
   idea_brief: discovery-cycle/01-idea-brief.md
@@ -49,9 +53,21 @@ updated: 2026-12-13
 Rules:
 - No personal information: no interviewee names, contact details, company names, or identifying job titles. Use `P1`, `P2` with role and organization size in notes and artifacts.
 - `interviews.done` counts only real interviews the founder ran. Repeat sessions with the same person count once.
-- `criteria_set_on` must be earlier than any result for that hypothesis. Never edit `support_criterion` or `refute_criterion` once a result exists; add a new hypothesis (`H2b`) for the next cycle instead.
+- `by_role` keys are free. Use the role names from the customer value map (`user`, `buyer`, `decision_maker`, and others such as `admin`, `influencer`, or `blocker`). Count each person once, under their main role, so the values add up to `done`.
+- `criteria_set_on` must be earlier than any real customer result for that hypothesis. Never edit `support_criterion` or `refute_criterion` once a real customer result exists; add a new hypothesis (`H2b`) for the next cycle instead.
+- `criteria_approved: founder` only when the founder explicitly approved the criteria. Criteria the AI proposed without an answer are `ai_default` and labeled `[AI inference] proposal, not approved`; they are not decisions and do not go under `decisions`. Ask the founder to approve them before any interview result is looked at.
+- `waiting_on_founder: decision` is the state at `decide` when the learning report exists but the founder has not explicitly chosen Go, Not yet, pivot, or No-Go: keep `stage: decide` and `stage_status: waiting_on_founder`, record no choice under `decisions`, and do not start the next cycle. You may list the options and their grounds; do not pick one.
 - Keep refuted hypotheses and earlier cycles' entries; do not delete them.
 - Dates are absolute (YYYY-MM-DD), never "yesterday" or "next week".
+
+## Dry runs
+
+A dry run is a stage (usually `analysis` or `report`) run on material that is not customer evidence: synthetic, example, or hypothetical notes the founder supplies, or AI mock interviews. It lets the founder try the process. Rules:
+- Mark the output as a dry run in its first line (e.g. `DRY RUN — synthetic notes, not customer evidence`), and label every item taken from that material `[Synthetic]`.
+- Save it with `-dryrun` before `.md` (e.g. `06-interview-analysis-dryrun.md`) and list it under `artifacts` with a key ending in `_dryrun`, so it never replaces a real output.
+- Change only `interviews.synthetic_notes` (or `practice_only`) and add one log line. Do not change `interviews.done`, `by_role`, any `[Customer evidence]`, any hypothesis `status` or `cycle_judged`, `stage`, `completed_stages`, or the value map and canvas.
+- A dry run satisfies no stage gate.
+- Seeing a dry-run result does not freeze criteria, but criteria changed after it are recorded as a new version (see `stage-gates.md`).
 
 ## (a) Files in the working folder
 

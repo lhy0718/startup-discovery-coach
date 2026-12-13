@@ -2,38 +2,45 @@
 
 ## Preparation
 - Before the interview, write down: customer segment, role, hypothesis IDs to test, target conditions, questions, what you already know.
-- Diversify targets: do not meet only acquaintances and people who are already friendly. Within the same segment, mix organization size, career stage, and region. Meet each role (user/buyer/decision-maker) separately.
+- Diversify targets: do not meet only acquaintances and people who are already friendly. Within the same segment, mix organization size, career stage, and region. Meet each role (the roles from the value map, e.g. user/buyer/decision-maker, plus others such as admin or blocker) separately.
 - Recruiting channels: introductions from acquaintances, industry communities, associations, academic societies, LinkedIn, cold email. At the end of every interview, ask to be introduced to the next person.
 
 ## Recruiting message format
 ```
 Hi, I'm [name]. I'm learning how [customer segment] handle [work].
 This isn't a sales pitch — I'd like to ask about your actual work experience for about 20–30 minutes.
-Would any of [proposed times] work for you? I'll write up the conversation without your name.
+Which of [proposed times] works best for you? I'll write up the conversation without your name.
 ```
 
 ## Question guide (20–30 minutes)
 
-1. **Introduction and consent (2 min)**: purpose, duration, consent to recording and notes, de-identified write-up.
+Each question asks one thing about something that already happened. Probes in parentheses are notes for the interviewer, to use one at a time if the answer is thin.
+
+1. **Introduction and consent (2 min)**: purpose, duration, consent to recording and notes, de-identified write-up. (Consent requests are permission checks, not discovery questions.)
 2. **Role and work (5 min)**
-   - Could you briefly describe what you're responsible for now?
-   - What order does [work area] usually go in?
+   - What are you responsible for in your current role?
+   - Walk me through the last time you did [work area], step by step.
 3. **Recent real event (8 min)**
-   - When was the last time you ran into trouble with [problem area]? Tell me about that time.
-   - How often does that happen?
-   - What happened as a result? (time, money, mistakes, evaluation)
+   - Tell me about the last time you ran into trouble with [problem area].
+   - In the past three months, how many times did something like that happen?
+   - What happened as a result that time? (Probes: time lost, money spent, mistakes, how it affected your evaluation.)
 4. **Current solution and cost (6 min)**
-   - How did you solve it then? What tools, people, or outsourcing did you use?
-   - How much time or money did you spend on it? Did you pay for any tools?
-   - What's the biggest shortcoming of how you do it now? Have you looked for other ways?
+   - Walk me through how you handled it that time.
+   - What did you use to handle it? (Probes: tools, people, outside services.)
+   - How much time did handling it take you that time?
+   - What have you spent money on because of this problem in the past year?
+   - The last time your current way of doing this fell short, what happened?
+   - Tell me about the last time you tried a different way of doing this.
 5. **Purchasing and approval path (4 min)**
-   - Who decides when you start using a new tool or service like this? Where does the budget come from?
-   - What was the process like the last time you brought in a new tool?
+   - The last time your team started using a new tool, who made the final call?
+   - Where did the money for that tool come from?
+   - Walk me through the steps from first hearing about that tool to starting to use it.
 6. **Checking for disconfirmation (2 min)**
-   - If there were a reason you don't really need to solve this problem, what would it be?
+   - Tell me about a time you decided to just live with this problem.
 7. **Closing (2 min)**
-   - Is there anything I should have asked but didn't?
-   - Could you introduce me to someone else worth talking to about this? May I contact you again later?
+   - What should I have asked you that I didn't?
+   - Who else would be worth talking to about this?
+   - Ask whether you may contact the interviewee again later (a permission check, not a discovery question).
 
 Handle product explanations and demos after this question guide is finished, as a separate hypothesis (solution fit).
 
