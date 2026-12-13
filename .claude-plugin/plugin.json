@@ -1,0 +1,10 @@
+{
+  "name": "startup-discovery-coach",
+  "version": "0.5.0",
+  "description": "An AI coach that guides founders through a resumable customer discovery cycle: it discovers startup ideas through Q&A, then builds customer value maps and BMC drafts, customer validation plans, interview question checks, interview analysis, and learning reports, keeping evidence levels separate throughout. Works in bots and non-interactive agents. Replies in the user's language (English, Korean, and others).",
+  "author": {
+    "name": "startup-discovery-coach contributors"
+  },
+  "license": "MIT",
+  "keywords": ["startup", "customer-discovery", "customer-interview", "hypothesis-testing", "business-model-canvas", "evidence", "lab-startup", "창업", "실험실창업", "고객검증"]
+}

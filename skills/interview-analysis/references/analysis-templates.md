@@ -1,0 +1,81 @@
+# Interview analysis templates
+
+## Input note format (recommended)
+
+```
+ID: P3                 (no names, contact details, or company names)
+Date:
+Segment / role:        e.g. 5–50-person manufacturer / hands-on user
+Organization size:
+Most recent real case:
+Frequency:
+Result (time, money, mistakes):
+Current solution and its cost:
+Decision and approval path:
+Verbatim quotes (in quotation marks):
+What was observed (screens, documents, behavior):
+Interviewer notes (interpretation):   ← kept separate from facts
+```
+
+## Participant × hypothesis table (facts only)
+
+| ID | Role | Facts related to H1 | Facts related to H2 | Facts related to H3 |
+|---|---|---|---|---|
+| P1 | User | "Two days every month-end" / wrote their own spreadsheet macro | No information | Needs team lead approval |
+| P2 | Buyer | Did not mention the problem | Spends ○○ per month on outsourcing | … |
+
+Distinguish `No information` from `Did not mention the problem`. The first means it was not asked or not recorded; the second means it was asked and the fact was not there.
+
+## Pain strength criteria (words + actions)
+
+| Strength | Words | Actions | Evidence rung |
+|---|---|---|---|
+| Strong pain | Describes the pain as a specific event | Has already spent money (tools, outsourcing, staff), built their own workaround, or spends time on it repeatedly | Past behavior |
+| Moderate pain | Describes the pain as a specific event | Has looked for other ways but has not spent money or time | Statement of past behavior |
+| Weak pain | Says it is inconvenient (in general terms) | Took no action to solve it | Opinion |
+| No pain | Says it is not a problem when asked / never mentions it | — | Counterexample |
+
+Rate the strength for one participant on one hypothesis, and at the pattern stage count the number of people at each strength, with a denominator.
+
+## Pattern table
+
+| Hypothesis | Pattern (repeated facts) | Denominator by role | Counterexamples | Interpretation `[AI inference]` | Alternative interpretation |
+|---|---|---|---|---|---|
+| H1 | Strong pain | Users 4/6, buyers 0/2 | 2 users are satisfied with their current method | Strong for users, but buyers do not feel it | The buyer sample is small |
+
+## Per-hypothesis judgment
+
+| Hypothesis | Pre-set support criterion | Pre-set refutation criterion | Result (denominator) | Judgment | Next action |
+|---|---|---|---|---|---|
+| H1 | At least 4 of 6 users with strong pain | 1 of 6 or fewer | 4/6 | Supported | Check willingness to pay with a pre-payment experiment |
+| H2 | At least 2 of 3 buyers with confirmed current spending | 0 of 3 | 1/2 (sample too small) | Inconclusive | Add 2 more buyers |
+
+When the criteria were set: (e.g. 2026-11-02, experiment card v1). Not changed after seeing the results.
+
+## Newly learned facts → new hypotheses
+
+| New fact (denominator) | New hypothesis | New decision criterion (for the next experiment) |
+|---|---|---|
+
+## Canvas change list
+
+| Target (map/BMC) | Cell | Before → after | Grounds (denominator) | Evidence label | Status |
+|---|---|---|---|---|---|
+| Map | P1 pain | Untested → Partly supported | Strong pain in 4/6 users | [Customer evidence] | Partly supported |
+| BMC | Customer segments | Buyer = team lead → buyer undetermined | 0/2 buyers feel it | [Customer evidence] | Refuted |
+
+If you redraw and output the BMC, put `Business Model Canvas: Strategyzer.com (CC BY-SA)` directly below the canvas.
+
+## Report format (order to show everything at once)
+1. Input summary: N notes, N independent customers (by role), notes excluded and why (mock interviews, personal information not removed, etc.)
+2. Participant × hypothesis table
+3. Pattern table
+4. Per-hypothesis judgment
+5. New hypotheses
+6. Canvas change list
+7. Limitations: sample size, sample bias (share of acquaintances and friendly participants), question problems
+
+## References (principles only; no text copied)
+- Strategyzer, Learning Card: https://www.strategyzer.com/library/capture-customer-insights-and-actions-with-the-learning-card
+- Teresa Torres, story-based interviews: https://www.producttalk.org/story-based-customer-interviews/
+- Jobs to be Done, the forces that make customers switch: https://jobstobedone.org/radio/unpacking-the-progress-making-forces-diagram/

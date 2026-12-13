@@ -1,0 +1,68 @@
+---
+name: learning-report
+description: Gathers the history of hypotheses, experiments, and interview analyses into a learning report for one cycle. Organizes it in the order initial hypothesis → experiment (target, sample, method) → observation → model change → next hypothesis, separates pivots from small improvements and staying the course, and writes the grounds for a Go / No-Go / Not yet decision split into technology risk and market risk. Use for requests like "write a learning report", "summarize lessons learned", "Go/No-Go decision", "should we pivot", "summarize our validation results so far", "prepare a mid-term presentation" / "학습 보고서 써줘", "Lessons Learned 정리", "Go/No-Go 판단", "피벗할까", "지금까지 검증 결과 정리", "중간 발표 자료 정리".
+---
+
+# Learning report
+
+Bind several experiments and interview analyses into a story of **what we believed, what we tried, and what changed**. Do not reach the conclusion on the founder's behalf; organize the grounds so the founder can choose Go, No-Go, or Not yet.
+
+## Response language
+Reply in the language the user writes in (e.g. answer a Korean user in Korean). Keep the evidence labels below in their English form in every language.
+
+## Questions and non-interactive hosts
+- Ask 1–3 questions per message. If a choice tool such as AskUserQuestion is available, use it for multiple-choice questions; if not (a messenger or chat-thread bot, a scheduled or non-interactive agent), ask a numbered list the founder can answer by number, and ask open questions in plain text.
+- If the founder may not answer right away, do one piece of work per turn and end with one line starting `Next needed:`. While waiting, do not make up the founder's answers, customer evidence, or decisions.
+- When files can be written, save long outputs to a file and reply with a short summary and the path.
+- Paths written as `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/...` point to other skills in this plugin. If `${CLAUDE_PLUGIN_ROOT}` is not set (e.g. the skill folders were copied into a bot's or agent's skills directory), resolve them as `../<skill>/...` relative to this skill's folder.
+- If the founder is following the full cycle (a `discovery-cycle/state.md` file or a pasted cycle state block exists), save the cycle state as described in the `discovery-cycle` skill when this stage finishes.
+
+## Principles
+1. **Evidence labels**: `[Founder]` `[AI inference]` `[Public source]` `[Customer evidence]`. Attach them to every claim in the report.
+2. **Do not mix internal evidence with external customer evidence**: group internal demos, simulations, benchmarks, AI mock interviews, and in-team use separately as `internal evidence`. These may be evidence that the technology works, but they are not evidence that customers want it or will pay for it.
+3. **Always write the denominator**: "n of N people", "n of N experiments".
+4. **Keep negative results**: do not delete refuted hypotheses, failed experiments, or abandoned customer segments; keep them in the report. They are most of the learning.
+5. **Do not retroactively change decision criteria**: carry over each experiment's result exactly as judged by the criteria set before that experiment.
+6. **Separate technology risk from market risk**: whether the technology works and whether customers buy are different questions. Do not claim one with evidence for the other.
+
+## Steps
+
+### 1. Gather the history
+- Hypothesis list (by version), experiment cards, `interview-analysis` results, version history of the customer value map and BMC.
+- If they are not in the conversation, read the hypotheses, results, and decisions from a pasted cycle state block or from the working folder (`discovery-cycle/state.md` and the stage files next to it).
+- Note missing history (experiments run without criteria, results without denominators) in the report's limitations section. Do not make up numbers to fill gaps.
+
+### 2. Lay out the flow by cycle
+Using the table in `references/report-template.md`, keep this order for each cycle (or experiment).
+**Initial hypothesis → experiment (target, sample, method, pre-set criterion) → observation (denominator) → judgment → model change → next hypothesis**
+
+### 3. Classify the kind of change
+Classify each model change as one of three.
+- **Pivot**: changed one or more core hypotheses about the customer segment, core problem, approach, channel, or revenue model.
+- **Small improvement**: kept the direction and fixed questions, features, messaging, price figures, etc.
+- **Stay the course**: the evidence supports the direction, so continue as is.
+Attach the judgment (hypothesis ID, denominator) that grounds each classification.
+
+### 4. Separate the risks
+| Category | Question | Current evidence | Evidence rung | Remaining uncertainty |
+|---|---|---|---|---|
+| Technology risk | Can it be built with the desired performance, cost, and stability? (including maturity, IP, regulation and certification) | | Internal evidence / external field trial | |
+| Market risk | Do customers have the problem, abandon their current alternative, and pay? | | Past-behavior statement / observation / use / payment | |
+
+### 5. Grounds for Go / No-Go / Not yet
+- **Go**: the core market hypotheses passed their pre-set criteria, and the technology risk is at a level the next stage of investment can bear.
+- **No-Go**: the core hypotheses were refuted by their pre-set criteria, and there is no adjacent hypothesis that could rescue the idea, or it exceeds the resources.
+- **Not yet**: the judgment is inconclusive, or only one side of the risk (usually technology or market) has been confirmed. Write the conditions under which you would decide again.
+
+Write the grounds for and against each of the three options side by side. **The founder makes the decision.** When adding Claude's opinion, label it `[AI inference]` and leave it as one opinion among others. For lab technology, also list technology transfer or licensing and follow-up research as options alongside starting a company.
+
+### 6. Wrap-up
+- Build the report in the `references/report-template.md` format. If it is for a presentation, add a slide outline in the same order.
+- If the founder explicitly chooses Go, No-Go, or Not yet, record only that choice as a decision (in the cycle state's `decisions` when the full cycle is followed). When files can be written, save the report as `discovery-cycle/07-learning-report.md`.
+- Next step: if Go, run the next cycle's experiments with `validation-plan`; if pivoting, build a new map with `customer-value-map`.
+
+## Do not
+- Do not use internal demo, simulation, or AI mock interview results as evidence of customer demand.
+- Do not present the number of interviews (activity volume) as if it were a validation result. Results are judgments and behavioral evidence.
+- Do not leave failed experiments or refuted hypotheses out of the report.
+- Do not present a specific support program's reporting template or evaluation criteria as general rules. If the report is for a submission, have the founder check that program's latest template.

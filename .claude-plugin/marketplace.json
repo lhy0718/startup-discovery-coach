@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "startup-discovery-coach",
+  "description": "Single-plugin marketplace for Startup Discovery Coach, an evidence-aware AI coach for startup idea discovery and customer validation.",
+  "owner": {
+    "name": "startup-discovery-coach contributors"
+  },
+  "plugins": [
+    {
+      "name": "startup-discovery-coach",
+      "description": "An AI coach that guides founders through a resumable customer discovery cycle: it discovers startup ideas through Q&A, then builds customer value maps and BMC drafts, customer validation plans, interview question checks, interview analysis, and learning reports, keeping evidence levels separate throughout.",
+      "version": "0.5.0",
+      "author": {
+        "name": "startup-discovery-coach contributors"
+      },
+      "license": "MIT",
+      "category": "productivity",
+      "source": "./"
+    }
+  ]
+}

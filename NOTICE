@@ -1,0 +1,48 @@
+startup-discovery-coach
+Copyright (c) 2026 startup-discovery-coach contributors
+
+Licenses
+- Skill definitions (skills/*/SKILL.md) and plugin configuration: MIT (see LICENSE)
+- Documentation (README.md, README.ko.md, skills/*/references/*.md): CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+- Exception: skills/customer-value-map/references/canvas-guide.md is an
+  adaptation based on the Business Model Canvas (Strategyzer.com, Creative
+  Commons BY-SA) and is therefore distributed under CC BY-SA 4.0.
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+References (only the concepts were rewritten in our own words; no text,
+templates, or examples were copied. See SOURCES.md for section-by-section use.)
+- Business Model Canvas: Strategyzer.com (CC BY-SA)
+  https://www.strategyzer.com/library/the-business-model-canvas
+  Terms of use: https://www.strategyzer.com/legal/usage-of-our-tools
+- Strategyzer, "Validate Your Ideas with the Test Card"
+  https://www.strategyzer.com/library/validate-your-ideas-with-the-test-card
+- Strategyzer, "Capture Customer Insights and Actions with the Learning Card"
+  https://www.strategyzer.com/library/capture-customer-insights-and-actions-with-the-learning-card
+- Steve Blank, Customer Development posts
+  https://steveblank.com/category/customer-development/
+  https://steveblank.com/2013/11/08/a-new-way-to-look-at-competitors/
+  https://steveblank.com/2015/02/24/market-type-and-revenue-2-minutes-to-find-out-why/
+- Eric Ries, "Pivot, don't jump to a new vision"
+  https://www.startuplessonslearned.com/2009/06/pivot-dont-jump-to-new-vision.html
+- Clayton M. Christensen et al., "Know Your Customers' Jobs to Be Done", HBR (2016)
+  https://hbr.org/2016/09/know-your-customers-jobs-to-be-done
+- Jobs to be Done, "Unpacking the Progress Making Forces Diagram"
+  https://jobstobedone.org/radio/unpacking-the-progress-making-forces-diagram/
+- Teresa Torres, "Story-Based Customer Interviews Uncover Much-Needed Context"
+  https://www.producttalk.org/story-based-customer-interviews/
+- Rob Fitzpatrick, The Mom Test (book)
+  https://www.momtestbook.com/
+- Alberto Savoia, Pretotyping
+  https://www.pretotyping.org/
+
+Trademark notices
+- I-Corps™ is a trademark claimed by the U.S. National Science Foundation (NSF).
+- Lean LaunchPad and Value Proposition Canvas are trademarks of their respective owners.
+- Business Model Canvas, Test Card, and Learning Card are tools of Strategyzer AG.
+- All other trademarks and program names belong to their respective owners.
+This project does not use the curricula or course materials of NSF I-Corps,
+Korea's lab-startup exploration program (TeX-Corps), or Lean LaunchPad. This
+project has no relationship with the organizations, authors, or programs above
+and is not sponsored or endorsed by them. This project does not reproduce or
+include the Value Proposition Canvas template.

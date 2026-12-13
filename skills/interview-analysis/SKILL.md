@@ -1,0 +1,72 @@
+---
+name: interview-analysis
+description: Analyzes several de-identified notes from customer interviews the founder conducted against the hypotheses and their pre-set decision criteria. Produces a participant × hypothesis table (facts only), pain-strength judgments that look at words and actions together, facts → patterns (with denominators) → interpretation, a supported/refuted/inconclusive judgment and next action (next experiment, new hypothesis) for each hypothesis, and a change list for the customer value map and BMC. Use for requests like "analyze my customer interviews", "summarize my interviews", "hypothesis test results", "organize my interview notes", "customer interview insights" / "인터뷰 결과 분석해줘", "인터뷰 정리해줘", "가설 검증 결과", "인터뷰 메모 정리", "고객 인터뷰 인사이트".
+---
+
+# Customer interview analysis
+
+Turn several interview notes into **per-hypothesis judgments**. The goal is not plausible-sounding insights but where each hypothesis stands — supported, refuted, or inconclusive — by the criteria set in advance, and what to do next.
+
+## Response language
+Reply in the language the user writes in (e.g. answer a Korean user in Korean). Keep the evidence labels and judgment labels below in their English form in every language.
+
+## Questions and non-interactive hosts
+- Ask 1–3 questions per message. If a choice tool such as AskUserQuestion is available, use it for multiple-choice questions; if not (a messenger or chat-thread bot, a scheduled or non-interactive agent), ask a numbered list the founder can answer by number, and ask open questions in plain text.
+- If the founder may not answer right away, do one piece of work per turn and end with one line starting `Next needed:`. While waiting, do not make up the founder's answers, customer evidence, or decisions.
+- When files can be written, save long outputs to a file and reply with a short summary and the path.
+- Paths written as `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/...` point to other skills in this plugin. If `${CLAUDE_PLUGIN_ROOT}` is not set (e.g. the skill folders were copied into a bot's or agent's skills directory), resolve them as `../<skill>/...` relative to this skill's folder.
+- If the founder is following the full cycle (a `discovery-cycle/state.md` file or a pasted cycle state block exists), save the cycle state as described in the `discovery-cycle` skill when this stage finishes.
+
+## Principles
+1. **Evidence labels**: only customers' past behavior, statements, and observations from the notes are `[Customer evidence]`. Claude's interpretation is `[AI inference]`, the founder's recollections and impressions are `[Founder]`, and public material is `[Public source]`. Leave mock-interview notes in which the AI played the customer out of the analysis, or, if included, group them separately and exclude them from the evidence.
+2. **Decision criteria come before results**: get the pre-set support and refutation criteria for each hypothesis. **Do not change the criteria after seeing the results.** If there are no criteria, set them with the founder before opening the notes, and state that fact (set just before analyzing the notes, not after the fact) in the report.
+3. **Always write the denominator**: not "many customers" but "5 of the 8 people interviewed". Count denominators separately by role (user/buyer/decision-maker). Count repeat interviews with the same person only once in the number of independent customers.
+4. **Do not mix facts → patterns → interpretation**: write them in separate table columns.
+5. **Do not delete negative results**: keep cases that do not fit the hypothesis, and people who did not mention the problem, in the denominator and in the table.
+6. **Do not accept personal information**: do not accept names, contact details, company names, or identifying job titles. If the notes contain them, ask the founder to replace them with IDs such as `P1`, `P2` plus role and organization size before the analysis, and do not carry them into the results yourself.
+
+## Steps
+
+### 1. Check the input
+- Several de-identified interview notes (one note = one person, one session).
+- The hypothesis list and each hypothesis's pre-set decision criteria (the experiment cards from `validation-plan`). If they are not in the conversation, read them from a pasted cycle state block or from the working folder (`discovery-cycle/state.md`, `discovery-cycle/03-validation-plan.md`).
+- The current customer value map and BMC versions (if any).
+- If there are fewer than 3 notes, still run the analysis, but say up front that most judgments may come out `Inconclusive`.
+
+### 2. Participant × hypothesis table (facts only)
+Use the table in `references/analysis-templates.md`. Put only the **facts** in the notes (summaries of verbatim statements, what they did, the money and time they spent) in each cell, and no interpretation. If there is no information about a hypothesis, write `No information` (this is different from refutation).
+
+### 3. Judgments that look at words and actions together
+For each participant, rate the strength of the pain for each hypothesis using the criteria in `references/analysis-templates.md`. Distinguish pain that was only stated in words from pain they have already spent money or time trying to solve. For example: if they described the pain and have already spent money on a paid tool or outsourcing, it is `Strong pain`; if they described the pain but took no action to solve it, it is `Weak pain`.
+
+### 4. Facts → patterns → interpretation
+- **Facts**: the tables from steps 2–3.
+- **Patterns**: count how many people the same fact came from, with a denominator. Split by role. Also write the number of counterexamples.
+- **Interpretation**: what the pattern means for the hypothesis. Label it `[AI inference]` and write at least one alternative interpretation.
+
+### 5. Per-hypothesis judgment and next action
+For each hypothesis, hold the pattern against the pre-set criteria and judge.
+
+| Judgment | Meaning | Next action |
+|---|---|---|
+| Supported | Passed the pre-set support criterion | Adopt → design the next experiment aiming for a stronger rung of evidence |
+| Refuted | At or below the pre-set refutation criterion | Reject → write down what was wrong and write a new hypothesis |
+| Inconclusive | In between, or the sample is too small | Add to the sample or revise the questions, then rerun |
+
+If the interviews surfaced facts that were not in any hypothesis, write them down separately as **new hypotheses** (e.g. a different role pays, not the expected user). Attach new decision criteria to the new hypotheses, but do not judge them with these notes.
+
+### 6. Canvas change list
+Turn the judgments into a list of changes to apply to the customer value map and BMC from `customer-value-map`.
+Format: "Cell / before → after / grounds (denominator) / evidence label". Do not delete refuted cells; change their status to `Refuted` and write the reason.
+
+### 7. Wrap-up
+- Show the results all at once in the report format from `references/analysis-templates.md`.
+- When files can be written, save the per-hypothesis judgments as `discovery-cycle/06-interview-analysis.md` (including denominators and pre-set criteria; keep refuted and inconclusive results too).
+- Next step: `customer-value-map` to apply the change list, and `learning-report` if a cycle has ended.
+
+## Do not
+- Do not loosen or tighten the decision criteria after seeing the results.
+- Do not state population percentages ("60% of customers…") from a handful of interviews.
+- Do not count customers' compliments, "I'd probably use it", or "it's a good idea" as supporting evidence.
+- Do not remove people who did not mention the problem from the denominator.
+- Do not fill in content that is not in the notes.

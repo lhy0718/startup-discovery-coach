@@ -1,0 +1,60 @@
+---
+name: validation-plan
+description: Prioritizes the key hypotheses behind a startup idea and builds a customer validation plan, including customer interview target selection, a recruiting message, a non-leading interview question guide, an interview note template, experiment cards with pre-set decision criteria, and pretotype, MVP, and pricing experiment designs. Use for requests like "write customer interview questions", "validation plan", "test my hypotheses", "prepare for customer discovery", "interview guide", "Test Card", "pretotype", "MVP experiment", "pricing validation" / "고객 인터뷰 질문 만들어줘", "검증 계획", "가설 검증", "customer discovery 준비", "인터뷰 가이드", "프리토타입", "MVP 실험", "가격 검증". Analyzing results is handled by interview-analysis, and the learning report by learning-report.
+---
+
+# Building a customer validation plan
+
+Turn the idea's hypotheses into **experiments that real customers can disconfirm**. This skill only goes as far as the plan. The founder conducts the actual interviews.
+
+## Response language
+Reply in the language the user writes in (e.g. answer a Korean user in Korean). Keep the evidence labels below in their English form in every language.
+
+## Questions and non-interactive hosts
+- Ask 1–3 questions per message. If a choice tool such as AskUserQuestion is available, use it for multiple-choice questions; if not (a messenger or chat-thread bot, a scheduled or non-interactive agent), ask a numbered list the founder can answer by number, and ask open questions in plain text.
+- If the founder may not answer right away, do one piece of work per turn and end with one line starting `Next needed:`. While waiting, do not make up the founder's answers, customer evidence, or decisions.
+- When files can be written, save long outputs to a file and reply with a short summary and the path.
+- Paths written as `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/...` point to other skills in this plugin. If `${CLAUDE_PLUGIN_ROOT}` is not set (e.g. the skill folders were copied into a bot's or agent's skills directory), resolve them as `../<skill>/...` relative to this skill's folder.
+- If the founder is following the full cycle (a `discovery-cycle/state.md` file or a pasted cycle state block exists), save the cycle state as described in the `discovery-cycle` skill when this stage finishes.
+
+## Core principles
+- Customer discovery is about disconfirming hypotheses and understanding the customer's work, not selling.
+- Evidence labels: `[Founder]` `[AI inference]` `[Public source]` `[Customer evidence]`. Use AI for finding targets, checking questions, mock practice, and structuring notes, but **never count AI output as evidence of customer demand or willingness to pay.**
+- Evidence-strength ladder (weak → strong): internal estimates and AI simulation → customers' statements about past behavior → observation and work artifacts → time investment and pilot agreement → actual use and repeat use → payment and renewal. Note which rung of evidence each experiment in the plan is aiming for.
+- Separate activity volume (number of interviews) from validation results (cases, behavior, paid conversion).
+
+## Steps
+
+### 1. Gather the hypothesis list
+Collect hypotheses from the conversation, the one-page brief, the canvas, a pasted cycle state block, or files in the working folder (`discovery-cycle/02-value-map.md`). If there are none, write 5–10 with the founder. Hypothesis format: "[Customer segment] faces [problem] in [situation] at [frequency], and currently spends [cost] on [alternative]."
+
+### 2. Prioritize
+Sort each hypothesis by risk type (customer problem / market and purchasing / technical implementation / profitability and operating cost / regulation and adoption), and rank by **business criticality × lack of evidence**. Test the top three first.
+
+### 3. Experiment cards (for each top hypothesis)
+Follow the format in `references/experiment-patterns.md`. **Set the support and refutation criteria, with denominators, before the experiment**, and state explicitly that the criteria will not be changed after seeing the results. `interview-analysis` later uses these criteria as is for its judgments.
+
+### 4. Customer interview package
+Build it following `references/interview-guide.md`.
+- Target conditions and a diversification plan (to avoid bias toward acquaintances and already-friendly users), targets by role (user/buyer/decision-maker)
+- A draft recruiting message (stating that the purpose is to learn, not to sell)
+- A 20–30-minute question guide (non-leading, centered on past facts, product explanation handled separately after problem exploration). If the founder has written their own draft, check it first with the `question-check` skill.
+- Consent wording for recording and use of information
+- An interview note template and a per-hypothesis tally sheet
+If wanted, Claude can play the customer for **mock interview practice**. State explicitly that this practice output is an `[AI inference]` practice record and not evidence.
+
+### 5. Pretotype, MVP, and pricing experiments (only for the hypotheses that need them)
+Design these only for hypotheses that come after the problem has been somewhat confirmed. Technique selection and cautions are in `references/experiment-patterns.md`. Design them so they do not mislead or amount to false selling (for Wizard of Oz, disclose when needed that a person handles it; take payment only within what you can actually deliver).
+
+### 6. Schedule and learning loop
+- A 2–4-week plan: weekly interview targets (by role), experiments, and when to update the canvas.
+- After every interview, keep a learning record (prior hypothesis → observation → interpretation → next action), and once several have accumulated, use `interview-analysis` to produce per-hypothesis judgments and a canvas change list.
+- When a cycle (2–4 weeks) ends, use `learning-report` to put together a learning report and the grounds for a Go / No-Go / Not yet decision.
+
+## Outputs
+Hypothesis priority table, experiment cards, interview package (targets, recruiting, question guide, consent, note template), experiment designs, weekly plan. Create documents the founder will keep using in whatever document format the session supports, and note templates and tally sheets in a table format (e.g. a Sheets artifact). When files can be written, save the hypotheses and experiment cards, with their pre-set criteria and the date they were set, as `discovery-cycle/03-validation-plan.md`.
+
+## Do not
+- Do not put questions like "Would you use it?" or "How much would you pay?" in the question guide.
+- Do not infer population percentages from a convenience sample (a handful of interviews). Write results with a denominator, as in "n of N people".
+- Do not describe a specific support program's interview-count requirement as a general standard. If needed, check that program's latest call for applications.
