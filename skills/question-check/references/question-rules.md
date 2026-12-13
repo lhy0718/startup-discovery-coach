@@ -12,13 +12,15 @@
 
 ## Rewritten examples (examples created in this repository)
 
+A numbered rewrite (①, ②, …) is a set of separate questions, asked one at a time.
+
 | Original | Judgment | Rewritten question |
 |---|---|---|
-| Would you use a service that automatically organizes your meeting notes? | Future-tense, solution-leading | After your most recent meeting, how did you write up what was discussed? How long did that take? |
+| Would you use a service that automatically organizes your meeting notes? | Future-tense, solution-leading | ① After your most recent meeting, how did you write up what was discussed? ② How long did writing it up take? |
 | What do you think of our idea? | Idea evaluation | Last month, which part of that work took you the most time? |
 | Is settlement work hard for you? | Yes/no | Tell me how you did last month-end's settlement, from start to finish. |
-| Are you satisfied with the price and features of the tool you use now? | Double-barreled, yes/no | ① What tool do you use for that work now, and how much do you pay per month? ② Recently, was there something you had to do separately because that tool couldn't handle it? |
-| How much would you pay for it? | Future-tense | Have you ever spent money because of this problem? On what, and how much? |
+| Are you satisfied with the price and features of the tool you use now? | Double-barreled, yes/no | ① What tool do you use for that work now? ② How much do you pay for it per month? ③ Tell me about the last time that tool couldn't handle something and you had to do it separately. |
+| How much would you pay for it? | Future-tense | ① What have you spent money on because of this problem? ② How much was it? |
 
 ## Order criteria
 1. Problem exploration (recent real events, workflow)
