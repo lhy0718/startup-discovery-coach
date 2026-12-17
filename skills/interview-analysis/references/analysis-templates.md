@@ -4,7 +4,8 @@
 
 ```
 ID: P3                 (no names, contact details, or company names)
-Date:
+Date:                  (with the year; if an event date has no year, ask once)
+Heard from:            the person directly | secondhand (a third party told the founder; not an interview, a lead only)
 Segment / role:        e.g. 5–50-person manufacturer / hands-on user
 Organization size:
 Most recent real case:
@@ -32,11 +33,13 @@ Use this table only for hypotheses about a pain or problem. Behavior, operations
 
 | Strength | Words | Actions | Evidence rung |
 |---|---|---|---|
-| Strong pain | Describes the pain as a specific event | Has already spent money (tools, outsourcing, staff), built their own workaround, or spends time on it repeatedly | Past behavior |
+| Strong pain | Describes the pain as a specific event | Has already spent money (tools, outsourcing, staff), built a workaround they keep using, or repeatedly does more than the job requires to deal with it | Past behavior |
 | Moderate pain | Describes the pain as a specific event | Has looked for other ways but has not spent money or time | Statement of past behavior |
 | Weak pain | Describes the pain as a specific event | Took no action to solve it (only lost time or money because of it) | Statement of past behavior |
 | Weak pain | Says it is inconvenient (in general terms) | Took no action to solve it | Opinion |
 | No pain | Says it is not a problem when asked / never mentions it | — | Counterexample |
+
+**Required work is not action.** `Strong pain` needs one of: spent money, built a workaround they keep using, or repeated an extra action beyond what the job requires. Doing a duty that comes around every period (a yearly report, a monthly close, a form everyone in the role fills in) is not by itself `Strong pain`; at most `Moderate pain`. If the criterion for a hypothesis does not mention pain strength, do not use this table for its judgment.
 
 **Loss is not action.** Keep two kinds of cost apart:
 - *Loss caused by the problem*: what the problem cost them (e.g. a re-run experiment and its reagents, a lost half day, a late report). It shows severity; record it under "Result" in the note. On its own it does not raise the strength above `Weak pain`.
@@ -49,6 +52,14 @@ Rate the strength for one participant on one hypothesis, and at the pattern stag
 | Hypothesis | Pattern (repeated facts) | Denominator by role | Counterexamples | Interpretation `[AI inference]` | Alternative interpretation |
 |---|---|---|---|---|---|
 | H1 | Strong pain | Users 4/6, buyers 0/2 | 2 users are satisfied with their current method | Strong for users, but buyers do not feel it | The buyer sample is small |
+
+## Recorded only (no judgment)
+
+For hypotheses with `record_only: true` (no criteria, not judged).
+
+| Hypothesis | What the notes say (facts) | Denominator | Note |
+|---|---|---|---|
+| H10 | 3 of 10 mentioned X | 3/10 | No verdict; criteria would have to be set before results to judge it |
 
 ## Experiment logs (choice experiments, recruiting pilots, pre-payments)
 

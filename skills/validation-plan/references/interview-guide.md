@@ -50,6 +50,7 @@ Handle product explanations and demos after this question guide is finished, as 
 | ID | Date | Segment | Role | Organization size | Real case (summary) | Frequency | Cost (time, money) | Current alternative | Purchasing and approval path | Direct quote (verbatim) | Observation | Interpretation | Related hypothesis ID | Supported/Refuted/Inconclusive | Counterexample | Follow-up (introduction, re-contact) |
 
 - Write verbatim material (direct quotes, observations) and interpretation in separate columns.
+- Add whether you heard it from the person directly or secondhand (from someone else). Secondhand notes are not interviews: they do not go in the count or the tally, and serve only as leads for recruiting.
 - Keep names and contact details separately; do not put them in the notes.
 - For repeat interviews with the same person, chain the IDs so they stay distinct from the count of independent customers.
 

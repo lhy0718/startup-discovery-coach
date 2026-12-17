@@ -57,7 +57,7 @@ Reason for the choice:
 ## 7. Next cycle plan
 - Next hypotheses and pre-set criteria:
 - Target, sample, method:
-- Cells to change in the canvas and map:
+- Cells to change in the canvas and map (the analysis's change list, kept as a proposal; if the next cycle starts at `plan`, the founder chooses on the first `plan` turn whether to fix the map first or change only the hypotheses):
 
 ## 8. Limitations
 - Sample size and bias (share of acquaintances and friendly participants):

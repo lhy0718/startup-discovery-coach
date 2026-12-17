@@ -28,7 +28,7 @@ If the user asks for it by the name of a specific commercial canvas, tell them i
 
 ### 0. Check the input
 - Look for a one-page brief or idea definition in the conversation, a pasted cycle state block, or the working folder (`discovery-cycle/01-idea-brief.md`). If there is none, suggest running `discover-idea` first, or get a one-paragraph description of the idea from the founder.
-- If there are `interview-analysis` results (a canvas change list) for the same segment's map, apply them and create a new version.
+- If there are `interview-analysis` results (a canvas change list) for the same segment's map, apply them and create a new version. This also covers a cycle that starts at `plan` where the founder chose, on the first `plan` turn, to fix the map first.
 - If the new map is for a different customer segment (typically after a pivot that changed the segment), do not apply the last cycle's change list: it describes a different segment's map. Say so in one line, and build the new map from the idea definition. You may read the earlier cycle's learnings only as background, labeled `[AI inference]` (not evidence for the new segment).
 
 ### 1. Customer segments and roles

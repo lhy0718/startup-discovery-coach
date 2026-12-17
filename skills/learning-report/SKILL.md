@@ -60,7 +60,7 @@ Write the grounds for and against each of the three options side by side. **The 
 ### 6. Wrap-up
 - Build the report in the `references/report-template.md` format. If it is for a presentation, add a slide outline in the same order.
 - If the founder explicitly chooses Go, No-Go, or Not yet, record only that choice as a decision (in the cycle state's `decisions` when the full cycle is followed). When files can be written, save the report as `discovery-cycle/07-learning-report.md` (from cycle 2 on, `07-learning-report-c<N>.md`). For a dry run, save as `discovery-cycle/07-learning-report-dryrun.md` instead and never overwrite the real file (from cycle 2 on, `-c<N>-dryrun`).
-- Next step: if Go, run the next cycle's experiments with `validation-plan`; if pivoting, build a new map with `customer-value-map`.
+- Put the analysis's canvas change list in "Next cycle plan" as a proposal. Next step: if Go or Not yet, the next cycle starts with `validation-plan` (its first turn offers the choice of fixing the map first with `customer-value-map` or changing only the hypotheses); if pivoting to a new segment, build a new map with `customer-value-map`.
 
 ## Do not
 - Do not use internal demo, simulation, or AI mock interview results as evidence of customer demand.
