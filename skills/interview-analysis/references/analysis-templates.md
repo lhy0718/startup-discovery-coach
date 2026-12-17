@@ -25,7 +25,7 @@ Interviewer notes (interpretation):   ← kept separate from facts
 | P1 | User | "Two days every month-end" / wrote their own spreadsheet macro | No information | Needs team lead approval |
 | P2 | Buyer | Did not mention the problem | Spends ○○ per month on outsourcing | … |
 
-Distinguish `No information` from `Did not mention the problem`. The first means it was not asked or not recorded; the second means it was asked and the fact was not there.
+Distinguish `No information` from `Did not mention the problem`. The first means it was not asked or not recorded; the second means it was asked and the fact was not there. Write `Not applicable` for a person inside the segment who does not meet a hypothesis's eligibility condition (e.g. did not do the task in the period counted): they stay in `done` and `by_role` but are left out of that hypothesis's denominator only. Note "drafter" after the role of a decision-maker who drafts or picks a purchase without approval authority.
 
 ## Pain strength criteria (words + actions)
 
@@ -34,12 +34,12 @@ Use this table only for hypotheses about a pain or problem. Behavior, operations
 | Strength | Words | Actions | Evidence rung |
 |---|---|---|---|
 | Strong pain | Describes the pain as a specific event | Has already spent money (tools, outsourcing, staff), built a workaround they keep using, or repeatedly does more than the job requires to deal with it | Past behavior |
-| Moderate pain | Describes the pain as a specific event | Has looked for other ways but has not spent money or time | Statement of past behavior |
+| Moderate pain | Describes the pain as a specific event | Did something about it short of spending to solve it: e.g. looked for other ways, or did a required duty as it is despite the pain | Statement of past behavior |
 | Weak pain | Describes the pain as a specific event | Took no action to solve it (only lost time or money because of it) | Statement of past behavior |
 | Weak pain | Says it is inconvenient (in general terms) | Took no action to solve it | Opinion |
 | No pain | Says it is not a problem when asked / never mentions it | — | Counterexample |
 
-**Required work is not action.** `Strong pain` needs one of: spent money, built a workaround they keep using, or repeated an extra action beyond what the job requires. Doing a duty that comes around every period (a yearly report, a monthly close, a form everyone in the role fills in) is not by itself `Strong pain`; at most `Moderate pain`. If the criterion for a hypothesis does not mention pain strength, do not use this table for its judgment.
+**Required work is not action.** `Strong pain` needs one of: spent money, built a workaround they keep using, or repeated an extra action beyond what the job requires. Doing a duty that comes around every period (a yearly report, a monthly close, a form everyone in the role fills in) is not by itself `Strong pain`; doing it as it is can be at most `Moderate pain`, even when they looked for no other way. Looking for other ways is one example of `Moderate pain`, not a requirement. If the criterion for a hypothesis does not mention pain strength, do not use this table for its judgment.
 
 **Loss is not action.** Keep two kinds of cost apart:
 - *Loss caused by the problem*: what the problem cost them (e.g. a re-run experiment and its reagents, a lost half day, a late report). It shows severity; record it under "Result" in the note. On its own it does not raise the strength above `Weak pain`.
@@ -73,12 +73,14 @@ Judge them in the same per-hypothesis table below. Actual behavior is `[Customer
 
 ## Per-hypothesis judgment
 
-| Hypothesis | Pre-set support criterion | Pre-set refutation criterion | Result (denominator) | Judgment | Next action |
-|---|---|---|---|---|---|
-| H1 | At least 4 of 6 users with strong pain | 1 of 6 or fewer | 4/6 | Supported | Check willingness to pay with a pre-payment experiment |
-| H2 | At least 2 of 3 buyers with confirmed current spending | 0 of 3 | 1/2 (sample too small) | Inconclusive | Add 2 more buyers |
+| Hypothesis | Pre-set support criterion | Pre-set refutation criterion | Eligible (not applicable) | Result (eligible denominator) | Judgment | Next action |
+|---|---|---|---|---|---|---|
+| H1 | At least 4 of 6 eligible users (67%) with strong pain | 1 of 6 eligible (17%) or fewer | 6 (0) | 4/6 | Supported | Check willingness to pay with a pre-payment experiment |
+| H2 | At least 2 of 3 eligible buyers (67%) with confirmed current spending; minimum 2 eligible | 0 of 3 | 2 (1) | 1/2 (thresholds at 2 eligible: support ≥2, refute 0) | Inconclusive | Add 2 more buyers |
 
 When the criteria were set: (e.g. 2026-11-02, experiment card v1). Not changed after seeing the results.
+
+If fewer people are eligible than planned, apply the card's ratios to the eligible count and show the rescaled thresholds; below the card's minimum, the judgment is Inconclusive.
 
 If the criterion is counted relative to an event (e.g. "before writing code"), count people the event has not happened to as the experiment card says. If the card is silent, the official result uses everyone in the sample; show the version without them on a separate line as a sensitivity check.
 
@@ -103,7 +105,7 @@ If you redraw and output the BMC, put `Business Model Canvas: Strategyzer.com (C
 4. Per-hypothesis judgment
 5. New hypotheses
 6. Canvas change list
-7. Limitations: sample size, sample bias (share of acquaintances and friendly participants), question problems
+7. Limitations: sample size, sample bias (share of acquaintances and friendly participants), question problems (e.g. a missing screening question), classifications labeled `[AI inference]`, and sensitivity lines (a different classification or date reading; a count that includes stated intentions, never shown next to the judgment)
 
 ## References (principles only; no text copied)
 - Strategyzer, Learning Card: https://www.strategyzer.com/library/capture-customer-insights-and-actions-with-the-learning-card

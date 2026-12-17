@@ -38,7 +38,7 @@ After installing, start a new session and ask something like "Help me find a sta
    - e.g. "Check my interview questions"
 5. **interview-analysis**: Organizes several de-identified interview notes into a participant × hypothesis table, looks at words and actions together, judges each hypothesis (from interview notes and experiment logs) as supported / refuted / inconclusive against pre-set criteria, and produces new hypotheses and a canvas change list.
    - e.g. "Analyze my 8 interviews"
-6. **learning-report**: Writes a learning report in the order hypothesis → experiment → observation → model change → next hypothesis, separates pivots from small improvements and staying the course, and lays out the grounds for a Go / No-Go / Not yet decision split into technology risk and market risk.
+6. **learning-report**: Writes a learning report in the order hypothesis → experiment → observation → model change → next hypothesis, separates pivots from small improvements and staying the course, and lays out the grounds for a Go / Not yet / Pivot / No-Go decision split into technology risk and market risk.
    - e.g. "Summarize the grounds for a Go/No-Go decision from our validation so far"
 
 ## Shared rules
@@ -69,7 +69,7 @@ The state contains no interviewee names or contact details. Saved state and reco
 
 ## Scope
 
-Covers a guided cycle that can resume across sessions, and everything from discovery to the customer value map and business model, the validation plan, interview question checks, interview analysis, the learning report, and the grounds for a Go / No-Go / Not yet decision. The founder conducts the real customer interviews and makes the final call. Requirements of specific support programs change every year, so check the latest call for applications.
+Covers a guided cycle that can resume across sessions, and everything from discovery to the customer value map and business model, the validation plan, interview question checks, interview analysis, the learning report, and the grounds for a Go / Not yet / Pivot / No-Go decision. The founder conducts the real customer interviews and makes the final call. Requirements of specific support programs change every year, so check the latest call for applications.
 
 ## License
 

@@ -17,7 +17,7 @@ Number of experiments:         N (n interviews, m other experiments)
 
 ## 2. Flow by cycle
 
-| Cycle | Initial hypothesis | Experiment (target, sample, method) | Pre-set criterion | Observation (denominator) | Judgment | Model change | Kind of change | Next hypothesis |
+| Cycle | Initial hypothesis | Experiment (target, sample by role, method) | Pre-set criterion | Observation (eligible denominator) | Judgment | Model change | Kind of change | Next hypothesis |
 |---|---|---|---|---|---|---|---|---|
 | 1 | H1 … | 8 practitioners, interviews | At least 5 of 8 with strong pain | 3/8 | Refuted | Segment A → B | Pivot | H1' … |
 | 2 | H1' … | … | … | … | … | … | … | … |
@@ -43,15 +43,18 @@ Carry over each judgment exactly as made by the criteria set before that cycle b
 | Technology | | | | |
 | Market | | | | |
 
-## 6. Grounds for Go / No-Go / Not yet
+## 6. Grounds for Go / Not yet / Pivot / No-Go
+
+Core market hypothesis: (the hypothesis marked `core: true` in the plan; if none is marked, write "none marked" and do not use the term below)
 
 | Option | Grounds for | Grounds against | Conditions needed to choose this |
 |---|---|---|---|
 | Go | | | |
-| No-Go | | | |
 | Not yet | | | When and under what conditions to decide again |
+| Pivot | | | What would change, and whether the customer segment changes |
+| No-Go | | | |
 
-Founder's choice: (written by the founder)
+Founder's choice: (written by the founder; in a chat-only host, restated in the message after the decision instead)
 Reason for the choice:
 
 ## 7. Next cycle plan

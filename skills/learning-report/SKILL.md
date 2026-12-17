@@ -1,11 +1,11 @@
 ---
 name: learning-report
-description: Gathers the history of hypotheses, experiments, and interview analyses into a learning report for one cycle. Organizes it in the order initial hypothesis → experiment (target, sample, method) → observation → model change → next hypothesis, separates pivots from small improvements and staying the course, and writes the grounds for a Go / No-Go / Not yet decision split into technology risk and market risk. Use for requests like "write a learning report", "summarize lessons learned", "Go/No-Go decision", "should we pivot", "summarize our validation results so far", "prepare a mid-term presentation" / "학습 보고서 써줘", "Lessons Learned 정리", "Go/No-Go 판단", "피벗할까", "지금까지 검증 결과 정리", "중간 발표 자료 정리".
+description: Gathers the history of hypotheses, experiments, and interview analyses into a learning report for one cycle. Organizes it in the order initial hypothesis → experiment (target, sample, method) → observation → model change → next hypothesis, separates pivots from small improvements and staying the course, and writes the grounds for a Go / Not yet / Pivot / No-Go decision split into technology risk and market risk. Use for requests like "write a learning report", "summarize lessons learned", "Go/No-Go decision", "should we pivot", "summarize our validation results so far", "prepare a mid-term presentation" / "학습 보고서 써줘", "Lessons Learned 정리", "Go/No-Go 판단", "피벗할까", "지금까지 검증 결과 정리", "중간 발표 자료 정리".
 ---
 
 # Learning report
 
-Bind several experiments and interview analyses into a story of **what we believed, what we tried, and what changed**. Do not reach the conclusion on the founder's behalf; organize the grounds so the founder can choose Go, No-Go, or Not yet.
+Bind several experiments and interview analyses into a story of **what we believed, what we tried, and what changed**. Do not reach the conclusion on the founder's behalf; organize the grounds so the founder can choose Go, Not yet, Pivot, or No-Go.
 
 ## Response language
 Reply in the language the user writes in (e.g. answer a Korean user in Korean). Keep the evidence labels below in their English form in every language.
@@ -13,7 +13,7 @@ Reply in the language the user writes in (e.g. answer a Korean user in Korean). 
 ## Questions and non-interactive hosts
 - Ask 1–3 questions per message. If a choice tool such as AskUserQuestion is available, use it for multiple-choice questions; if not (a messenger or chat-thread bot, a scheduled or non-interactive agent), ask a numbered list the founder can answer by number, and ask open questions in plain text.
 - If the founder may not answer right away, do one piece of work per turn and end with one line starting `Next needed:`. While waiting, do not make up the founder's answers, customer evidence, or decisions.
-- If the founder answers "I don't know": for a question of fact (how often, how much, who), record it as an open question and continue; for a choice or approval (which candidate, segment, or criteria), you may continue with your suggestion labeled `[AI inference] proposal, not approved`, but do not record it as a decision or approval. Ask it again in a later turn at most twice; after that, keep it as an open question and continue on the labeled proposal. Approval of decision criteria is not re-asked turn by turn: it is asked once, just before the first real result (from an interview or an experiment) comes in (see `validation-plan`).
+- If the founder answers "I don't know", or gives no answer: for a question of fact (how often, how much, who), record it as an open question and continue; for a choice or approval (which candidate, segment, or criteria), you may continue with your suggestion labeled `[AI inference] proposal, not approved`, but do not record it as a decision or approval. The Go / Not yet / Pivot / No-Go decision is the exception: it never goes ahead on a proposal, and "you decide" is not a decision. A tentative "let's go with that for now" after a proposal is not a confirmation either. How often to ask again depends on the kind of question (`discovery-cycle`, "Asking again"): a question of fact is asked once more in the next turn where it matters, then kept as `Unanswered: <question>`; a small choice with a safe default is asked once, with the default stated, and not asked again; a choice a gate needs is re-asked in a later turn at most twice. Never ask the same question three times in one session, and keep the count as `(asked n)` at the end of the `open_questions` line. Approval of decision criteria is not re-asked turn by turn: it is asked once, just before the first real result (from an interview or an experiment) comes in (see `validation-plan`).
 - When files can be written, save long outputs to a file and reply with a short summary and the path.
 - Paths written as `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/...` point to other skills in this plugin. If `${CLAUDE_PLUGIN_ROOT}` is not set (e.g. the skill folders were copied into a bot's or agent's skills directory), resolve them as `../<skill>/...` relative to this skill's folder.
 - If the founder is following the full cycle (a `discovery-cycle/state.md` file or a pasted cycle state block exists), save the cycle state as described in the `discovery-cycle` skill when this stage finishes.
@@ -30,7 +30,7 @@ Reply in the language the user writes in (e.g. answer a Korean user in Korean). 
 
 ### 1. Gather the history
 - Hypothesis list (by version), experiment cards, `interview-analysis` results, version history of the customer value map and BMC.
-- If they are not in the conversation, read the hypotheses, results, decisions, and earlier cycles' `history` from a pasted cycle state block or from the working folder (`discovery-cycle/state.md` and the stage files next to it).
+- If they are not in the conversation, read the hypotheses, results, decisions, and earlier cycles' `history` from a pasted cycle state block or from the working folder (`discovery-cycle/state.md` and the stage files next to it). In a chat-only host, earlier cycles' methods and counts come from `history` (`methods`, `by_role`, and the judgment strings); write what is not there as missing in the limitations, not from memory.
 - Note missing history (experiments run without criteria, results without denominators) in the report's limitations section. Do not make up numbers to fill gaps.
 
 ### 2. Lay out the flow by cycle
@@ -39,7 +39,7 @@ Using the table in `references/report-template.md`, keep this order for each cyc
 
 ### 3. Classify the kind of change
 Classify each model change as one of three. The founder decides which kind a change is; write your classification as a suggestion labeled `[AI inference]`, and where the kind depends on the founder's choice (e.g. a channel-only change could be a pivot or a small improvement), write both with the condition.
-- **Pivot**: changed one or more core hypotheses about the customer segment, core problem, approach, channel, or revenue model.
+- **Pivot**: changed one or more key hypotheses about the customer segment, core problem, approach, channel, or revenue model.
 - **Small improvement**: kept the direction and fixed questions, features, messaging, price figures, etc.
 - **Stay the course**: the evidence supports the direction, so continue as is.
 Attach the judgment (hypothesis ID, denominator) that grounds each classification.
@@ -50,16 +50,18 @@ Attach the judgment (hypothesis ID, denominator) that grounds each classificatio
 | Technology risk | Can it be built with the desired performance, cost, and stability? (including maturity, IP, regulation and certification) | | Internal evidence / external field trial | |
 | Market risk | Do customers have the problem, abandon their current alternative, and pay? | | Past-behavior statement / observation / use / payment | |
 
-### 5. Grounds for Go / No-Go / Not yet
-- **Go**: the core market hypotheses passed their pre-set criteria, and the technology risk is at a level the next stage of investment can bear.
-- **No-Go**: the core hypotheses were refuted by their pre-set criteria, and there is no adjacent hypothesis that could rescue the idea, or it exceeds the resources.
+### 5. Grounds for Go / Not yet / Pivot / No-Go
+The core market hypothesis is the one the plan marked `core: true`. If no hypothesis is marked, do not use the term: name the hypotheses the grounds rest on instead.
+- **Go**: the core market hypothesis (when none is marked, the hypotheses the decision rests on) passed its pre-set criteria, and the technology risk is at a level the next stage of investment can bear.
 - **Not yet**: the judgment is inconclusive, or only one side of the risk (usually technology or market) has been confirmed. Write the conditions under which you would decide again.
+- **Pivot**: a key hypothesis about the segment, problem, approach, channel, or revenue model was refuted, but an adjacent hypothesis is worth testing. Say whether the change would alter the customer segment, because that sets where the next cycle starts.
+- **No-Go**: the hypotheses the decision rests on (the core market hypothesis, when one is marked) were refuted by their pre-set criteria, and there is no adjacent hypothesis that could rescue the idea, or it exceeds the resources.
 
-Write the grounds for and against each of the three options side by side. **The founder makes the decision.** When adding Claude's opinion, label it `[AI inference]` and leave it as one opinion among others. For lab technology, also list technology transfer or licensing and follow-up research as options alongside starting a company.
+Write the grounds for and against each of the four options side by side. **The founder makes the decision.** When adding Claude's opinion, label it `[AI inference]` and leave it as one opinion among others. If the founder asks Claude to decide, that is not a decision: give at most one line of `[AI inference]` opinion and show the options and their grounds again (see `discovery-cycle`, "The founder decides"). For lab technology, also list technology transfer or licensing and follow-up research as options alongside starting a company.
 
 ### 6. Wrap-up
 - Build the report in the `references/report-template.md` format. If it is for a presentation, add a slide outline in the same order.
-- If the founder explicitly chooses Go, No-Go, or Not yet, record only that choice as a decision (in the cycle state's `decisions` when the full cycle is followed). When files can be written, save the report as `discovery-cycle/07-learning-report.md` (from cycle 2 on, `07-learning-report-c<N>.md`). For a dry run, save as `discovery-cycle/07-learning-report-dryrun.md` instead and never overwrite the real file (from cycle 2 on, `-c<N>-dryrun`).
+- If the founder explicitly chooses Go, Not yet, Pivot, or No-Go, record only that choice as a decision (in the cycle state's `decisions` when the full cycle is followed). In a chat-only host the report cannot be edited after it is sent: restate the founder's choice and reason in the message after the decision; that stands in for the report's "Founder's choice" line. When files can be written, save the report as `discovery-cycle/07-learning-report.md` (from cycle 2 on, `07-learning-report-c<N>.md`). For a dry run, save as `discovery-cycle/07-learning-report-dryrun.md` instead and never overwrite the real file (from cycle 2 on, `-c<N>-dryrun`).
 - Put the analysis's canvas change list in "Next cycle plan" as a proposal. Next step: if Go or Not yet, the next cycle starts with `validation-plan` (its first turn offers the choice of fixing the map first with `customer-value-map` or changing only the hypotheses); if pivoting to a new segment, build a new map with `customer-value-map`.
 
 ## Do not

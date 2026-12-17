@@ -7,10 +7,14 @@ Hypothesis ID:
 Hypothesis:            [Customer segment] faces [problem] in [situation] and spends [cost] on [alternative].
 Method:                (interview / observation / landing page / manual delivery / pre-payment …)
 Target and sample:     (who, how many, through which channel; separate by role; the N below is taken from the interview target set first)
+Core market hypothesis: yes / no   (at most one per plan; `core: true` in the cycle state)
 Metric:                (something countable as behavior, not statements)
-Support criterion (pre-set):     Supported if at least n of N people do [action].
-Refutation criterion (pre-set):  Refuted if m of N or fewer. In between is inconclusive → rerun or add to the sample.
+Eligible:              (who is in the denominator: inside the segment and meeting the condition, e.g. did the task themselves in the period counted; for decision-makers, whether people who draft or pick without approval authority count)
+Support criterion (pre-set):     Supported if at least k of n eligible people (x%) do [action].
+Refutation criterion (pre-set):  Refuted if m of n eligible (y%) or fewer. In between is inconclusive → rerun or add to the sample.
+Minimum eligible:      (below this many eligible people, the result is Inconclusive; if fewer are eligible than n but at least this many, apply the same ratios to the eligible count)
 Applies to / does not apply to:  (if the criterion is relative to an event such as "before writing code": how people the event has not happened to are counted — out of the denominator, or counted separately)
+Screening and splitting questions: (guide question numbers that decide eligibility, and that ask about any distinction the judgment depends on)
 Evidence rung targeted: (past-behavior statement / observation and work artifacts / time investment / actual use / payment)
 Cost, duration, owner:
 Date written:
@@ -18,6 +22,8 @@ Date written:
 
 - The criteria are a commitment the founder makes in advance. They are not official figures from any textbook or program.
 - Do not change the criteria after seeing the results. If you decide a criterion was wrong, judge this result by the existing criterion and write the new criterion on the next experiment's card.
+- Leave an inconclusive band between support and refutation. The only exception is a support threshold of 1 ("1 or more supports, 0 refutes"); write "no inconclusive band" on such a card.
+- If a guide question number cited on the card changes when the guide is checked or reordered, update the number on the card. That is a guide edit, not a change to the criteria.
 - Writing the criterion with both the target and the action, as in "at least X% of [clearly defined target] do [specific action]", keeps the judgment from wavering (see Alberto Savoia's public pretotyping material).
 
 ## Learning record (right after an experiment or interview)
