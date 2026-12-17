@@ -28,6 +28,8 @@ Distinguish `No information` from `Did not mention the problem`. The first means
 
 ## Pain strength criteria (words + actions)
 
+Use this table only for hypotheses about a pain or problem. Behavior, operations, and choice hypotheses (sign-ups, selections, payments, recruiting counts) are judged only by their pre-set numeric criterion.
+
 | Strength | Words | Actions | Evidence rung |
 |---|---|---|---|
 | Strong pain | Describes the pain as a specific event | Has already spent money (tools, outsourcing, staff), built their own workaround, or spends time on it repeatedly | Past behavior |
@@ -48,6 +50,16 @@ Rate the strength for one participant on one hypothesis, and at the pattern stag
 |---|---|---|---|---|---|
 | H1 | Strong pain | Users 4/6, buyers 0/2 | 2 users are satisfied with their current method | Strong for users, but buyers do not feel it | The buyer sample is small |
 
+## Experiment logs (choice experiments, recruiting pilots, pre-payments)
+
+One row = one independent person or session. Record what they did, not what they said they would do.
+
+| ID | Role | Experiment | What they did (choice, sign-up, payment) | Applies to the criterion? |
+|---|---|---|---|---|
+| P4 | User | Choice experiment | Picked option A, did not pick the paid option | Yes |
+
+Judge them in the same per-hypothesis table below. Actual behavior is `[Customer evidence]`; an intention written in the log is not.
+
 ## Per-hypothesis judgment
 
 | Hypothesis | Pre-set support criterion | Pre-set refutation criterion | Result (denominator) | Judgment | Next action |
@@ -56,6 +68,8 @@ Rate the strength for one participant on one hypothesis, and at the pattern stag
 | H2 | At least 2 of 3 buyers with confirmed current spending | 0 of 3 | 1/2 (sample too small) | Inconclusive | Add 2 more buyers |
 
 When the criteria were set: (e.g. 2026-11-02, experiment card v1). Not changed after seeing the results.
+
+If the criterion is counted relative to an event (e.g. "before writing code"), count people the event has not happened to as the experiment card says. If the card is silent, the official result uses everyone in the sample; show the version without them on a separate line as a sensitivity check.
 
 ## Newly learned facts → new hypotheses
 
@@ -72,7 +86,7 @@ When the criteria were set: (e.g. 2026-11-02, experiment card v1). Not changed a
 If you redraw and output the BMC, put `Business Model Canvas: Strategyzer.com (CC BY-SA)` directly below the canvas.
 
 ## Report format (order to show everything at once)
-1. Input summary: N notes, N independent customers (by role), notes excluded and why (mock interviews, personal information not removed, etc.)
+1. Input summary: N notes and N experiment logs, N independent customers (by role), notes excluded and why (mock interviews, personal information not removed, etc.), and the number of out-of-segment interviews with an operations note that recruiting screening missed the segment condition
 2. Participant × hypothesis table
 3. Pattern table
 4. Per-hypothesis judgment

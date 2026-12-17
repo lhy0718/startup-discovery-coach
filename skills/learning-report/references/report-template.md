@@ -5,7 +5,7 @@
 Idea name (working title):
 Reporting period:              (e.g. 2026-10-01 to 2026-11-15, 3 cycles)
 Date / version:
-Independent customers met:     N in total (by role, e.g. users a, payers b, decision-makers c, other roles d)
+Independent customers met:     N in total (by role, e.g. users a, payers b, decision-makers c, other roles d; out-of-segment interviews listed separately, not in N)
 Number of experiments:         N (n interviews, m other experiments)
 ```
 
@@ -22,7 +22,7 @@ Number of experiments:         N (n interviews, m other experiments)
 | 1 | H1 … | 8 practitioners, interviews | At least 5 of 8 with strong pain | 3/8 | Refuted | Segment A → B | Pivot | H1' … |
 | 2 | H1' … | … | … | … | … | … | … | … |
 
-Carry over each judgment exactly as made by the criteria set before that cycle began.
+Carry over each judgment exactly as made by the criteria set before that cycle began. "Kind of change" is the founder's call; a suggested kind from the coach is marked `[AI inference]`.
 
 ## 3. What we dropped (negative results)
 | Hypothesis, segment, or feature | When dropped | Grounds (denominator) | Conditions for revisiting |

@@ -10,6 +10,7 @@ Target and sample:     (who, how many, through which channel; separate by role)
 Metric:                (something countable as behavior, not statements)
 Support criterion (pre-set):     Supported if at least n of N people do [action].
 Refutation criterion (pre-set):  Refuted if m of N or fewer. In between is inconclusive → rerun or add to the sample.
+Applies to / does not apply to:  (if the criterion is relative to an event such as "before writing code": how people the event has not happened to are counted — out of the denominator, or counted separately)
 Evidence rung targeted: (past-behavior statement / observation and work artifacts / time investment / actual use / payment)
 Cost, duration, owner:
 Date written:
