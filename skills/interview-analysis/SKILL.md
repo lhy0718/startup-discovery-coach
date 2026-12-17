@@ -30,7 +30,7 @@ Reply in the language the user writes in (e.g. answer a Korean user in Korean). 
 
 ### 1. Check the input
 - Several de-identified interview notes (one note = one person, one session), and/or de-identified experiment logs from real customers (choice experiments, recruiting pilots, pre-payment offers; one row = one person or one session, counted once per independent person).
-- The hypothesis list and each hypothesis's pre-set decision criteria (the experiment cards from `validation-plan`), including each card's rule for people the criterion does not apply to. If they are not in the conversation, read them from a pasted cycle state block or from the working folder (`discovery-cycle/state.md`, `discovery-cycle/03-validation-plan.md`).
+- The hypothesis list and each hypothesis's pre-set decision criteria (the experiment cards from `validation-plan`), including each card's rule for people the criterion does not apply to. If they are not in the conversation, read them from a pasted cycle state block or from the working folder (`discovery-cycle/state.md`, and the current cycle's plan file, e.g. `discovery-cycle/03-validation-plan.md`, or `03-validation-plan-c2.md` in cycle 2).
 - The current customer value map and BMC versions (if any).
 - If there are fewer than 3 notes or log rows, still run the analysis, but say up front that most judgments may come out `Inconclusive`.
 
@@ -64,7 +64,7 @@ Format: "Cell / before → after / grounds (denominator) / evidence label". Do n
 
 ### 7. Wrap-up
 - Show the results all at once in the report format from `references/analysis-templates.md`.
-- When files can be written, save the per-hypothesis judgments as `discovery-cycle/06-interview-analysis.md` (including denominators and pre-set criteria; keep refuted and inconclusive results too; use it for experiment logs as well). For a dry run, save as `discovery-cycle/06-interview-analysis-dryrun.md` instead and never overwrite the real file (from cycle 2 on, `-c<N>-dryrun`).
+- When files can be written, save the per-hypothesis judgments as `discovery-cycle/06-interview-analysis.md` (from cycle 2 on, `06-interview-analysis-c<N>.md`; including denominators and pre-set criteria; keep refuted and inconclusive results too; use it for experiment logs as well). For a dry run, save as `discovery-cycle/06-interview-analysis-dryrun.md` instead and never overwrite the real file (from cycle 2 on, `-c<N>-dryrun`).
 - Next step: `customer-value-map` to apply the change list, and `learning-report` if a cycle has ended.
 
 ## Do not

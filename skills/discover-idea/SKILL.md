@@ -65,7 +65,7 @@ Finally, suggest next steps: a customer value map and BMC draft (`customer-value
 
 ## Outputs
 - Put short results in the conversation.
-- When files can be written, save the one-page brief and the comparison table (rejected candidates and reasons included) as a file in the working folder first: `discovery-cycle/01-idea-brief.md`. If the host also provides a document tool, you may put a copy there too. Otherwise give them in the conversation and remind the founder to keep a copy.
+- When files can be written, save the one-page brief and the comparison table (rejected candidates and reasons included) as a file in the working folder first: `discovery-cycle/01-idea-brief.md` (from cycle 2 on, `01-idea-brief-c<N>.md`; see `discovery-cycle`). If the host also provides a document tool, you may put a copy there too. Otherwise give them in the conversation and remind the founder to keep a copy.
 
 ## Do not
 - Do not "finalize" an idea on the founder's behalf. The founder makes the choice.

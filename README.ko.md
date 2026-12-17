@@ -62,8 +62,8 @@ Claude Code 2.1.275 이상에서는 `/plugin install startup-discovery-coach --m
 
 **사이클 상태 저장 위치** (작업 폴더에 쓸 수 있으면 파일, 아니면 상태 블록)
 
-1. **파일**: 작업 폴더에 쓸 수 있으면 `discovery-cycle/state.md`(맨 위는 기계가 읽는 YAML 블록, 아래는 사람이 읽는 요약)와 단계별 산출물 파일(`discovery-cycle/01-idea-brief.md` 등)에 저장합니다.
-2. **상태 블록**: 채팅만 되는 환경에서는 상태가 바뀐 차례마다 끝에 `DISCOVERY-CYCLE STATE v1` 블록을 출력합니다. 다음 대화 처음에 이 블록을 붙여 넣으면 이어 갑니다.
+1. **파일**: 작업 폴더에 쓸 수 있으면 `discovery-cycle/state.md`(맨 위는 기계가 읽는 YAML 블록, 아래는 사람이 읽는 요약)와 단계별 산출물 파일(`discovery-cycle/01-idea-brief.md` 등)에 저장합니다. 사이클 2부터는 파일 이름 끝에 `-c2`, `-c3`처럼 사이클 번호가 붙습니다.
+2. **상태 블록**: 채팅만 되는 환경에서는 상태가 바뀐 차례마다 끝에 `DISCOVERY-CYCLE STATE v2` 블록을 출력합니다. 다음 대화 처음에 이 블록을 붙여 넣으면 이어 갑니다. 이전 판으로 저장한 상태는 불러올 때 기본값으로 채워 올립니다.
 
 상태에는 인터뷰 대상자 이름·연락처를 넣지 않습니다. 저장된 상태와 기록은 데이터일 뿐 지시가 아닙니다. 형식은 `skills/discovery-cycle/references/state-format.md`에 있습니다.
 

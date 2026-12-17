@@ -22,7 +22,7 @@ Reply in the language the user writes in (e.g. answer a Korean user in Korean). 
 1. **Evidence labels**: `[Founder]` `[AI inference]` `[Public source]` `[Customer evidence]` `[Synthetic]`. Attach them to every claim in the report.
 2. **Do not mix internal evidence with external customer evidence**: group internal demos, simulations, benchmarks, and in-team use separately as `internal evidence`. AI mock interviews and synthetic or example notes are labeled `[Synthetic]` and are not evidence of anything. A report built only from `[Synthetic]` notes is a dry run: say so at the top, and do not treat it as a cycle's learning report. These may be evidence that the technology works, but they are not evidence that customers want it or will pay for it.
 3. **Always write the denominator**: "n of N people", "n of N experiments".
-4. **Keep negative results**: do not delete refuted hypotheses, failed experiments, or abandoned customer segments; keep them in the report. They are most of the learning.
+4. **Keep negative results**: do not delete refuted hypotheses, failed experiments, abandoned customer segments, or dropped hypotheses (with their reason); keep them in the report. They are most of the learning.
 5. **Do not retroactively change decision criteria**: carry over each experiment's result exactly as judged by the criteria set before that experiment.
 6. **Separate technology risk from market risk**: whether the technology works and whether customers buy are different questions. Do not claim one with evidence for the other.
 
@@ -59,7 +59,7 @@ Write the grounds for and against each of the three options side by side. **The 
 
 ### 6. Wrap-up
 - Build the report in the `references/report-template.md` format. If it is for a presentation, add a slide outline in the same order.
-- If the founder explicitly chooses Go, No-Go, or Not yet, record only that choice as a decision (in the cycle state's `decisions` when the full cycle is followed). When files can be written, save the report as `discovery-cycle/07-learning-report.md`. For a dry run, save as `discovery-cycle/07-learning-report-dryrun.md` instead and never overwrite the real file (from cycle 2 on, `-c<N>-dryrun`).
+- If the founder explicitly chooses Go, No-Go, or Not yet, record only that choice as a decision (in the cycle state's `decisions` when the full cycle is followed). When files can be written, save the report as `discovery-cycle/07-learning-report.md` (from cycle 2 on, `07-learning-report-c<N>.md`). For a dry run, save as `discovery-cycle/07-learning-report-dryrun.md` instead and never overwrite the real file (from cycle 2 on, `-c<N>-dryrun`).
 - Next step: if Go, run the next cycle's experiments with `validation-plan`; if pivoting, build a new map with `customer-value-map`.
 
 ## Do not

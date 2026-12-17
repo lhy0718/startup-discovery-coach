@@ -28,13 +28,14 @@ If the user asks for it by the name of a specific commercial canvas, tell them i
 
 ### 0. Check the input
 - Look for a one-page brief or idea definition in the conversation, a pasted cycle state block, or the working folder (`discovery-cycle/01-idea-brief.md`). If there is none, suggest running `discover-idea` first, or get a one-paragraph description of the idea from the founder.
-- If there are `interview-analysis` results (a canvas change list), apply them and create a new version.
+- If there are `interview-analysis` results (a canvas change list) for the same segment's map, apply them and create a new version.
+- If the new map is for a different customer segment (typically after a pivot that changed the segment), do not apply the last cycle's change list: it describes a different segment's map. Say so in one line, and build the new map from the idea definition. You may read the earlier cycle's learnings only as background, labeled `[AI inference]` (not evidence for the new segment).
 
 ### 1. Customer segments and roles
 - Split 2–4 candidate customer segments by shared work, the conditions under which the problem occurs, existing alternatives, and purchasing conditions.
 - In each segment, separate at least **the person who uses it** (`user`), **the person who pays** (`buyer`), and **the person who decides to adopt it** (`decision_maker`). One person can do all three (individual customers), or they can differ in an organization. Also ask whether anyone else shapes or can block adoption, and name those roles freely (e.g. `admin` who runs it day to day, `influencer` whose opinion sways the choice, `blocker` such as security or legal review). For each role, write separately what they want and why they might object. Use the same role names for interview counts by role.
 - Ask the founder "Which of these roles have you met in person?" and label the answer `[Founder]`.
-- Ask the founder to pick the one segment to map first. This is a working choice so the map can start; the final first segment is chosen with the comparison table in step 5.
+- Ask the founder to pick the one segment to map first, once. If the answer already exists (earlier in this conversation, as `segment` in the cycle state, or in `decisions`), use it and do not ask again. Record it as `[Founder]`.
 
 ### 2. Customer value map (separately for each segment)
 Follow `references/value-map-guide.md`. Sort jobs, pains, and gains by importance, frequency, and severity, and keep in the value link table **only the offerings linked to high-priority pains and gains**. Move features that link to nothing to "on hold".
@@ -48,7 +49,7 @@ Follow `references/value-map-guide.md`. Sort jobs, pains, and gains by importanc
 Follow `references/canvas-guide.md`. Fill in customer segments → value proposition → channels → customer relationships → revenue streams first, and write resources, activities, partners, and costs only as far as needed to deliver the value proposition. Judge and note the market type. **Every time you output a BMC, put `Business Model Canvas: Strategyzer.com (CC BY-SA)` directly below the canvas.**
 
 ### 5. First segment and market size
-- Look at the candidate segments from the customer side (size of the pain, money already spent), the founder side (can they meet them now, can they deliver now), and what comes next (the segment that follows), and build a comparison table that attaches the number of customers met as a denominator after each judgment (`references/value-map-guide.md`). The founder makes the choice.
+- Look at the candidate segments from the customer side (size of the pain, money already spent), the founder side (can they meet them now, can they deliver now), and what comes next (the segment that follows), and build a comparison table that attaches the number of customers met as a denominator after each judgment (`references/value-map-guide.md`). The founder's pick from step 1 stands as the first segment; the table checks it. Do not ask the same question again. Ask once more only if the table shows a concrete reason to doubt the pick (e.g. a segment with far more past spending on the problem), or if the founder answered "I don't know" in step 1 (then follow the re-ask rule above).
 - Write the market size **bottom-up**, with the formula and the assumptions (`references/value-map-guide.md`). Give a source for each assumption, and show the range when assumptions move ±50%.
 
 ### 6. Wrap-up
@@ -58,7 +59,7 @@ Follow `references/canvas-guide.md`. Fill in customer segments → value proposi
 ## Outputs
 - Customer value map (per segment), BMC (with attribution), ecosystem map, first-segment comparison table, market size calculation, key hypothesis list.
 - Create documents to keep or share in whatever document format the session supports. Mark the version (v0, v1…) and date.
-- When files can be written, save the map, canvas, and hypothesis list as `discovery-cycle/02-value-map.md`, keeping earlier versions. Hypotheses stay untested until real customer evidence exists.
+- When files can be written, save the map, canvas, and hypothesis list as `discovery-cycle/02-value-map.md` (from cycle 2 on, `02-value-map-c<N>.md`; see `discovery-cycle`), keeping earlier versions. Hypotheses stay untested until real customer evidence exists.
 
 ## Do not
 - Do not mix multiple customer segments in one map or canvas.

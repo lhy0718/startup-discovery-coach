@@ -6,7 +6,7 @@
 Hypothesis ID:
 Hypothesis:            [Customer segment] faces [problem] in [situation] and spends [cost] on [alternative].
 Method:                (interview / observation / landing page / manual delivery / pre-payment …)
-Target and sample:     (who, how many, through which channel; separate by role)
+Target and sample:     (who, how many, through which channel; separate by role; the N below is taken from the interview target set first)
 Metric:                (something countable as behavior, not statements)
 Support criterion (pre-set):     Supported if at least n of N people do [action].
 Refutation criterion (pre-set):  Refuted if m of N or fewer. In between is inconclusive → rerun or add to the sample.

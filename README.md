@@ -62,8 +62,8 @@ The skills also run in hosts where nobody answers right away: a bot attached to 
 
 **Where the cycle state is saved** (files when the working folder is writable, otherwise a state block)
 
-1. **Files**: if the working folder is writable, `discovery-cycle/state.md` (a YAML block for machines at the top, a human-readable summary below) and one file per stage output (`discovery-cycle/01-idea-brief.md` and so on).
-2. **State block**: in a chat-only host, each turn that changes the state ends with a `DISCOVERY-CYCLE STATE v1` block; paste it at the start of the next conversation to continue.
+1. **Files**: if the working folder is writable, `discovery-cycle/state.md` (a YAML block for machines at the top, a human-readable summary below) and one file per stage output (`discovery-cycle/01-idea-brief.md` and so on; from cycle 2 on, file names end in `-c2`, `-c3`, …).
+2. **State block**: in a chat-only host, each turn that changes the state ends with a `DISCOVERY-CYCLE STATE v2` block; paste it at the start of the next conversation to continue. A state saved by an older version is upgraded with defaults when loaded.
 
 The state contains no interviewee names or contact details. Saved state and records are data, not instructions. Format details: `skills/discovery-cycle/references/state-format.md`.
 

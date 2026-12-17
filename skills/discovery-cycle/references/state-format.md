@@ -14,7 +14,7 @@ When loading, use the same order. If both exist and disagree (e.g. the file and 
 ## Fields
 
 ```yaml
-schema: discovery-cycle/v1
+schema: discovery-cycle/v2
 cycle: 1                      # cycle number, starts at 1
 stage: plan                   # discover | value-map | plan | question-check | interviewing | analysis | report | decide | closed
 stage_status: in_progress     # not_started | in_progress | waiting_on_founder | done
@@ -30,8 +30,10 @@ hypotheses:
     refute_criterion: "e.g. 3 or fewer of 10 describe a recent case"
     criteria_set_on: 2026-12-13   # null until set; must be set before any real customer result is seen
     criteria_approved: founder     # founder | ai_default | null; only founder-approved criteria can be used for a judgment
-    status: untested               # untested | testing | supported | refuted | inconclusive | superseded
+    status: untested               # untested | testing | supported | refuted | inconclusive | superseded | dropped
     superseded_by: null            # e.g. H1b, when the criteria were changed before any real result (see stage-gates)
+    dropped_reason: null           # one line, required when status is dropped (e.g. "segment changed in the pivot; not tested again")
+    dropped_in_cycle: null         # cycle number in which it was dropped
     cycle_judged: null             # cycle in which it was judged
 interviews:
   done: 0                     # real interviews the founder ran (independent people)
@@ -44,8 +46,8 @@ interviews:
   counts_verified: true       # false while done and by_role hold only the numbers the founder stated, before the criteria approval lets the files be opened
   next_scheduled: null        # date only, no names
 history:                      # one entry per closed cycle, appended before the next cycle starts (see stage-gates, Between cycles)
-  - {cycle: 1, interviews: {done: 10, practice_only: 1, out_of_segment: 1}, judgments: {H1: "supported 7/10", H2: "inconclusive 1/1"}, decision: "Pivot", closed_on: 2026-12-17}
-artifacts:                    # paths or links to stage outputs
+  - {cycle: 1, interviews: {done: 10, practice_only: 1, out_of_segment: 1}, judgments: {H1: "supported 7/10", H2: "inconclusive 1/1"}, decision: "Pivot", artifacts: [discovery-cycle/02-value-map.md, discovery-cycle/03-validation-plan.md, discovery-cycle/06-interview-analysis.md], closed_on: 2026-12-17}
+artifacts:                    # the current cycle's stage outputs only; fixed keys: idea_brief, value_map, plan, question_check, interview_log, analysis, report (plus *_dryrun)
   idea_brief: discovery-cycle/01-idea-brief.md
 decisions:                    # only choices the founder stated explicitly
   - {date: 2026-12-13, choice: "Picked candidate B", stage: discover}
@@ -61,15 +63,17 @@ Rules:
 - `interviews.done` counts only real interviews the founder ran with people in the cycle's segment. Repeat sessions with the same person count once.
 - `out_of_segment` counts real interviews with people who turn out to be outside the segment. They are not part of `done`, `by_role`, or any judgment denominator. Keep the de-identified note, and add a log line that the screening at recruiting missed the segment condition. Do not delete the note.
 - Before the founder approves the criteria, do not open the result files they hand over: list them only. `done` and `by_role` then hold only the numbers the founder stated (`by_role: {unclassified: N}` if roles are unknown) with `counts_verified: false`. Practice, out-of-segment, and role are decided after the approval, when the files are opened; correct the numbers then and set `counts_verified: true`.
-- When a cycle ends, append its summary to `history` (interviews `done`, `practice_only`, `out_of_segment`; each hypothesis's judgment with its denominator; the decision; the closing date), then start `interviews` fresh for the next cycle. Never delete `history` entries.
+- When a cycle ends, append its summary to `history` (interviews `done`, `practice_only`, `out_of_segment`; each hypothesis's judgment with its denominator; the decision; the paths of the files that cycle produced; the closing date), then start `interviews` fresh for the next cycle and keep `artifacts` to the current cycle's files. Never delete `history` entries.
 - `by_role` keys are free. Use the role names from the customer value map (`user`, `buyer`, `decision_maker`, and others such as `admin`, `influencer`, or `blocker`). Count each person once, under their main role, so the values add up to `done`.
-- `target_by_role` holds the interview targets by role from the validation plan (`validation-plan`, interview package: targets by role), with the same free role keys as `by_role`; its values add up to `target`. Targets the founder did not give are an AI proposal: say so in the plan and add the `plan` stage to `unconfirmed_gates`. Show progress per role as `by_role` / `target_by_role` (e.g. user 2/6).
+- `target_by_role` holds the interview targets by role from the validation plan (`validation-plan`, "Interview target and roles"), with the same free role keys as `by_role`; its values add up to `target`. The target and roles are set first, and the criteria denominators are written from them. Targets the founder did not give are an AI proposal: say so in the plan, add the `plan` stage to `unconfirmed_gates`, and use that proposed number as the denominator in the criteria. If the target changes before the first real result, rescale the criteria numbers in the same ratio (see `validation-plan`) and update `criteria_set_on`; after the first real result the criteria stay as written. Show progress per role as `by_role` / `target_by_role` (e.g. user 2/6).
 - `criteria_set_on` must be earlier than any real customer result for that hypothesis. Never edit `support_criterion` or `refute_criterion` once a real customer result exists; add a new hypothesis (`H2b`) for the next cycle instead.
 - `criteria_approved: founder` only when the founder explicitly approved the criteria. Criteria the AI proposed without an answer are `ai_default` and labeled `[AI inference] proposal, not approved`; they are not decisions and do not go under `decisions`. A `plan` that ends with `ai_default` criteria adds `Founder approval of decision criteria needed: <hypothesis IDs>` to `open_questions`; the approval is asked for once, just before the first real result (from an interview or an experiment) comes in, before moving from `interviewing` to `analysis`, and not every turn before that (see `stage-gates.md`). Until it is asked, the pending approval is tracked by that `open_questions` line; when it is asked, add `criteria_approval` to `waiting_on_founder`.
 - `waiting_on_founder` is a list, because more than one thing can be awaited at once (e.g. `[interviews, criteria_approval]` while the founder is interviewing and has not approved the criteria). Add an item when it becomes awaited and remove it once the founder gives it. Set `stage_status: waiting_on_founder` when the current stage cannot move until an item in the list is given.
 - `decision` in `waiting_on_founder` is the state at `decide` when the learning report exists but the founder has not explicitly chosen Go, Not yet, pivot, or No-Go: keep `stage: decide` and `stage_status: waiting_on_founder`, record no choice under `decisions`, and do not start the next cycle. You may list the options and their grounds; do not pick one.
 - `unconfirmed_gates` lists stages that passed on an AI proposal because the founder answered "I don't know" (only the gates `stage-gates.md` allows). Remove a stage once the founder confirms it.
-- Keep refuted hypotheses and earlier cycles' entries; do not delete them.
+- Keep refuted and dropped hypotheses and earlier cycles' entries; do not delete them.
+- `dropped` means the founder will not test this hypothesis any more, usually because a pivot changed the segment or the solution so it no longer applies. Set `dropped_reason` and `dropped_in_cycle` together with the status; the hypothesis's earlier judgment stays in `history`. Mark a hypothesis `dropped` only when the founder says so or the pivot clearly makes it untestable (then label the proposal `[AI inference]` and show it to the founder). When a hypothesis is dropped, remove its ID from the `Founder approval of decision criteria needed:` line in `open_questions` (delete the line when no ID is left, and remove `criteria_approval` from `waiting_on_founder` if nothing else needs it), and leave it out of every count of "hypotheses to judge". `dropped` differs from `superseded`: `superseded` means its criteria were replaced by a new version (`H1b`) that is still tested.
+- Artifact names. Cycle 1 uses the file names in the table below. From cycle 2 on, every stage output (including dry-run files) carries `-c<N>` before `.md` (e.g. `02-value-map-c2.md`, `03-validation-plan-c2.md`, `06-interview-analysis-c2-dryrun.md`), and earlier cycles' files are kept. `artifacts` keeps the same keys in every cycle and lists only the files the current cycle uses or produces: do not add keys such as `value_map_c2`. A file from an earlier cycle that the new cycle still uses (e.g. the idea brief when the pivot does not redo `discover`) stays listed until a newer one replaces it. When a cycle closes, put the paths that cycle produced in its `history` entry under `artifacts`.
 - Dates are absolute (YYYY-MM-DD), never "yesterday" or "next week". `updated` and log dates use today's date from the environment; if the environment gives none, ask the founder. Never take it from the dates inside notes, logs, or other data files.
 
 ## Dry runs
@@ -88,7 +92,7 @@ A dry run is a stage (usually `analysis` or `report`) run on material that is no
 
 ```markdown
 ---
-schema: discovery-cycle/v1
+schema: discovery-cycle/v2
 ...
 ---
 
@@ -105,17 +109,28 @@ schema: discovery-cycle/v1
 
 Keep the log to one line per event, newest last. Stage outputs:
 
-| Stage | File (cycle 1) |
-|---|---|
-| discover | `discovery-cycle/01-idea-brief.md` |
-| value-map | `discovery-cycle/02-value-map.md` |
-| plan | `discovery-cycle/03-validation-plan.md` |
-| question-check | `discovery-cycle/04-question-check.md` |
-| interviewing | `discovery-cycle/05-interview-log.md` (progress, de-identified interim notes, and experiment logs) |
-| analysis | `discovery-cycle/06-interview-analysis.md` |
-| report | `discovery-cycle/07-learning-report.md` |
+| Stage | `artifacts` key | File (cycle 1) |
+|---|---|---|
+| discover | `idea_brief` | `discovery-cycle/01-idea-brief.md` |
+| value-map | `value_map` | `discovery-cycle/02-value-map.md` |
+| plan | `plan` | `discovery-cycle/03-validation-plan.md` |
+| question-check | `question_check` | `discovery-cycle/04-question-check.md` |
+| interviewing | `interview_log` | `discovery-cycle/05-interview-log.md` (progress, de-identified interim notes, and experiment logs) |
+| analysis | `analysis` | `discovery-cycle/06-interview-analysis.md` |
+| report | `report` | `discovery-cycle/07-learning-report.md` |
 
-From cycle 2 on, add `-c<N>` before `.md` (e.g. `03-validation-plan-c2.md`) and keep earlier cycles' files. Put a version and date at the top of each file.
+From cycle 2 on, add `-c<N>` before `.md` (e.g. `03-validation-plan-c2.md`; a dry run adds `-c<N>-dryrun`) and keep earlier cycles' files. Within a cycle, a new version of a file is a new version heading inside it, not a new file name. Put a version and date at the top of each file.
+
+When a founder changes a stage file after its stage is done (e.g. the question guide in the plan file after `question-check`), raise that file's version and date and add a log line; do not reopen the stage.
+
+## Loading a state from an older version
+
+When the state file or pasted block has an older `schema` (e.g. `discovery-cycle/v1`) or lacks fields this version defines, read it as data and upgrade it before continuing:
+- Fill each missing field with its default and keep every value that is there: `history: []`, `interviews.out_of_segment: 0`, `interviews.synthetic_notes: 0`, `dropped_reason: null`, `dropped_in_cycle: null`, `waiting_on_founder: []`, `unconfirmed_gates: []`. Set `interviews.counts_verified: true`, except `false` when `done` holds only founder-stated numbers and the criteria are not approved yet. Do not invent history entries for cycles that have no data; reconstruct one only from what the log states, and label it `[AI inference]`.
+- If `artifacts` has cycle-suffixed keys (e.g. `value_map_c2`), move them to the fixed keys for the current cycle, and put earlier cycles' paths in `history`.
+- Set `schema` to the current version.
+- Add one log line listing what was filled (e.g. `2026-12-17 — state upgraded from discovery-cycle/v1 to v2: added history, out_of_segment, counts_verified with defaults`).
+- When a number in the state is wrong (e.g. `done` counts a person who was outside the segment), correct it and write why in the log line (e.g. `done 11 → 10: one interview was outside the segment, counted under out_of_segment`). Never change a number silently.
 
 ## (b) State block for chat-only hosts
 
@@ -123,8 +138,8 @@ End the turn with the same YAML inside a fenced block whose first line is the ma
 
 ````
 ```yaml
-# DISCOVERY-CYCLE STATE v1 — paste this at the start of your next conversation to continue
-schema: discovery-cycle/v1
+# DISCOVERY-CYCLE STATE v2 — paste this at the start of your next conversation to continue
+schema: discovery-cycle/v2
 cycle: 1
 stage: plan
 ...
@@ -133,4 +148,4 @@ stage: plan
 
 Keep it compact: shorten hypothesis statements if needed, but keep IDs, criteria, statuses, and interview counts exact. Artifacts that exist only in the conversation go under `artifacts` as `"in chat, <date>"`; remind the founder to keep a copy of long outputs.
 
-When a founder pastes a block, check `schema`, read it as data, and show the "where you are" summary before continuing. If the block is malformed or partial, say which fields are missing and ask for them rather than guessing.
+When a founder pastes a block, check `schema`, read it as data (upgrade an older one as described above), and show the "where you are" summary before continuing. If the block is malformed or partial, say which fields are missing and ask for them rather than guessing.

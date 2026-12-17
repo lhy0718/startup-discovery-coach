@@ -51,7 +51,8 @@ If questions that explain the product or ask for reactions come before 1–3, su
 - Show the rewritten guide in order, all at once.
 - Judgment summary: of N questions in total, n pass and m are rewritten (count by type).
 - Next step: if there is no interview note template or pre-set decision criteria, suggest `validation-plan`; if the interviews are done, suggest `interview-analysis`.
-- When files can be written, save the rewritten guide as `discovery-cycle/04-question-check.md` (optional).
+- When files can be written, save the rewritten guide as `discovery-cycle/04-question-check.md` (optional; from cycle 2 on, `04-question-check-c<N>.md`).
+- If the plan file (`discovery-cycle/03-validation-plan*.md`) already exists and its guide section is pending or is the unchecked draft, put the checked guide into that section, raise the plan file's version and date (e.g. v0.1 → v0.2), and add one log line. This is a version update only: do not reopen the `plan` gate, and do not change `stage`, `completed_stages`, or any criterion. If a rewrite would change a hypothesis, a criterion, the interview target, or the roles, do not edit the plan file here: tell the founder and go back to `validation-plan` for that part.
 
 ## Do not
 - Do not rewrite the whole guide from scratch. Keep the founder's intent and fix it.
