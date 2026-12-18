@@ -14,6 +14,7 @@ Support criterion (pre-set):     Supported if at least k of n eligible people (x
 Refutation criterion (pre-set):  Refuted if m of n eligible (y%) or fewer. In between is inconclusive → rerun or add to the sample.
 Minimum eligible:      (below this many eligible people, the result is Inconclusive; if fewer are eligible than n but at least this many, apply the same ratios to the eligible count, rounding the support threshold up and the refutation threshold down)
 Applies to / does not apply to:  (if the criterion is relative to an event such as "before writing code": how people the event has not happened to are counted — out of the denominator, or counted separately)
+Unclear cases (pre-set):  (how a person is counted when the notes do not clearly show whether they meet the condition: count as not meeting it / leave out of the denominator / count as meeting it only if the note shows X. Fixed with the criteria; never changed after results. If left empty, such people are left out of the denominator and listed separately)
 Screening and splitting questions: (guide question numbers that decide eligibility, and that ask about any distinction the judgment depends on)
 Evidence rung targeted: (past-behavior statement / observation and work artifacts / time investment / actual use / payment)
 Cost, duration, owner:
@@ -21,6 +22,8 @@ Date written:
 ```
 
 - The criteria are a commitment the founder makes in advance. They are not official figures from any textbook or program.
+- The unclear-cases rule is part of the criteria: it is approved with them and frozen with them.
+- When the founder approves the card, remove only the proposal marker; keep the criterion text exactly as written. A reworded criterion is a new proposal to approve again before results.
 - Do not change the criteria after seeing the results. If you decide a criterion was wrong, judge this result by the existing criterion and write the new criterion on the next experiment's card. If the founder asks for the change, answer in the fixed order from `discovery-cycle` ("Answering a request to change criteria"): decline, explain why, propose a new hypothesis ID, and restate the original judgment.
 - Leave an inconclusive band between support and refutation. The only exception is a support threshold of 1 ("1 or more supports, 0 refutes"); write "no inconclusive band" on such a card.
 - If a guide question number cited on the card changes when the guide is checked or reordered, update the number on the card. That is a guide edit, not a change to the criteria.

@@ -9,7 +9,7 @@
     {
       "name": "startup-discovery-coach",
       "description": "An AI coach that guides founders through a resumable customer discovery cycle: it discovers startup ideas through Q&A, then builds customer value maps and BMC drafts, customer validation plans, interview question checks, interview analysis, and learning reports, keeping evidence levels separate throughout.",
-      "version": "0.5.8",
+      "version": "0.5.9",
       "author": {
         "name": "startup-discovery-coach contributors"
       },
