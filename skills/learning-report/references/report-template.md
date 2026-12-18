@@ -22,7 +22,7 @@ Number of experiments:         N (n interviews, m other experiments)
 | 1 | H1 … | 8 practitioners, interviews | At least 5 of 8 with strong pain | 3/8 | Refuted | Segment A → B | Pivot | H1' … |
 | 2 | H1' … | … | … | … | … | … | … | … |
 
-Carry over each judgment exactly as made by the criteria set before that cycle began. "Kind of change" is the founder's call; a suggested kind from the coach is marked `[AI inference]`.
+Carry over each judgment exactly as made by the criteria set before that cycle began. When fewer people were eligible than planned, carry the analysis's rescaled thresholds as written (support rounded up, refutation rounded down, e.g. `scaled support threshold: 4 of 5 (rounded up from 3.33)`). "Kind of change" is the founder's call; a suggested kind from the coach is marked `[AI inference]`.
 
 ## 3. What we dropped (negative results)
 | Hypothesis, segment, or feature | When dropped | Grounds (denominator) | Conditions for revisiting |

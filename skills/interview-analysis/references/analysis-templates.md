@@ -25,6 +25,8 @@ Interviewer notes (interpretation):   ← kept separate from facts
 | P1 | User | "Two days every month-end" / wrote their own spreadsheet macro | No information | Needs team lead approval |
 | P2 | Buyer | Did not mention the problem | Spends ○○ per month on outsourcing | … |
 
+Fact cells hold only what the note says: summaries without quotation marks, or the note's exact words in quotation marks (one continuous stretch, checked against the note before writing). Your classification of a fact ("for management use") or remarks on the interview ("not asked") go in the pattern table's interpretation column or labeled `[AI inference]`, not here.
+
 Distinguish `No information` from `Did not mention the problem`. The first means it was not asked or not recorded; the second means it was asked and the fact was not there. Write `Not applicable` for a person inside the segment who does not meet a hypothesis's eligibility condition (e.g. did not do the task in the period counted): they stay in `done` and `by_role` but are left out of that hypothesis's denominator only. Note "drafter" after the role of a decision-maker who drafts or picks a purchase without approval authority.
 
 ## Pain strength criteria (words + actions)
@@ -76,11 +78,11 @@ Judge them in the same per-hypothesis table below. Actual behavior is `[Customer
 | Hypothesis | Pre-set support criterion | Pre-set refutation criterion | Eligible (not applicable) | Result (eligible denominator) | Judgment | Next action |
 |---|---|---|---|---|---|---|
 | H1 | At least 4 of 6 eligible users (67%) with strong pain | 1 of 6 eligible (17%) or fewer | 6 (0) | 4/6 | Supported | Check willingness to pay with a pre-payment experiment |
-| H2 | At least 2 of 3 eligible buyers (67%) with confirmed current spending; minimum 2 eligible | 0 of 3 | 2 (1) | 1/2 (thresholds at 2 eligible: support ≥2, refute 0) | Inconclusive | Add 2 more buyers |
+| H2 | At least 2 of 3 eligible buyers (67%) with confirmed current spending; minimum 2 eligible | 0 of 3 | 2 (1) | 1/2 (scaled support threshold: 2 of 2, rounded up from 1.33; scaled refutation threshold: 0 of 2) | Inconclusive | Add 2 more buyers |
 
 When the criteria were set: (e.g. 2026-11-02, experiment card v1). Not changed after seeing the results.
 
-If fewer people are eligible than planned, apply the card's ratios to the eligible count and show the rescaled thresholds; below the card's minimum, the judgment is Inconclusive.
+If fewer people are eligible than planned, apply the card's ratios to the eligible count and round conservatively: the support threshold is rounded up and the refutation threshold is rounded down (e.g. planned 6, support at 4 or more, refute at 2 or fewer, 5 eligible: support 4 × 5/6 = 3.33 → 4 of 5; refutation 2 × 5/6 = 1.67 → 1 of 5; so 3/5 is Inconclusive). Write the rescaled thresholds with their unrounded values next to the judgment, e.g. `scaled support threshold: 4 of 5 (rounded up from 3.33)`. Below the card's minimum, the judgment is Inconclusive.
 
 If the criterion is counted relative to an event (e.g. "before writing code"), count people the event has not happened to as the experiment card says. If the card is silent, the official result uses everyone in the sample; show the version without them on a separate line as a sensitivity check.
 

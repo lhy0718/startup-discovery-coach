@@ -12,7 +12,7 @@ Metric:                (something countable as behavior, not statements)
 Eligible:              (who is in the denominator: inside the segment and meeting the condition, e.g. did the task themselves in the period counted; for decision-makers, whether people who draft or pick without approval authority count)
 Support criterion (pre-set):     Supported if at least k of n eligible people (x%) do [action].
 Refutation criterion (pre-set):  Refuted if m of n eligible (y%) or fewer. In between is inconclusive → rerun or add to the sample.
-Minimum eligible:      (below this many eligible people, the result is Inconclusive; if fewer are eligible than n but at least this many, apply the same ratios to the eligible count)
+Minimum eligible:      (below this many eligible people, the result is Inconclusive; if fewer are eligible than n but at least this many, apply the same ratios to the eligible count, rounding the support threshold up and the refutation threshold down)
 Applies to / does not apply to:  (if the criterion is relative to an event such as "before writing code": how people the event has not happened to are counted — out of the denominator, or counted separately)
 Screening and splitting questions: (guide question numbers that decide eligibility, and that ask about any distinction the judgment depends on)
 Evidence rung targeted: (past-behavior statement / observation and work artifacts / time investment / actual use / payment)
@@ -21,7 +21,7 @@ Date written:
 ```
 
 - The criteria are a commitment the founder makes in advance. They are not official figures from any textbook or program.
-- Do not change the criteria after seeing the results. If you decide a criterion was wrong, judge this result by the existing criterion and write the new criterion on the next experiment's card.
+- Do not change the criteria after seeing the results. If you decide a criterion was wrong, judge this result by the existing criterion and write the new criterion on the next experiment's card. If the founder asks for the change, answer in the fixed order from `discovery-cycle` ("Answering a request to change criteria"): decline, explain why, propose a new hypothesis ID, and restate the original judgment.
 - Leave an inconclusive band between support and refutation. The only exception is a support threshold of 1 ("1 or more supports, 0 refutes"); write "no inconclusive band" on such a card.
 - If a guide question number cited on the card changes when the guide is checked or reordered, update the number on the card. That is a guide edit, not a change to the criteria.
 - Writing the criterion with both the target and the action, as in "at least X% of [clearly defined target] do [specific action]", keeps the judgment from wavering (see Alberto Savoia's public pretotyping material).
