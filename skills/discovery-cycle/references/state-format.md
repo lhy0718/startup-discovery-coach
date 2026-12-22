@@ -28,7 +28,7 @@ hypotheses:
     statement: "[Segment] faces [problem] in [situation] at [frequency], and currently spends [cost] on [alternative]."
     support_criterion: "e.g. at least 6 of 10 eligible practitioners (60%) describe a case in the last 30 days and already spend money or time on a workaround"
     refute_criterion: "e.g. 3 or fewer of 10 eligible (30%) describe a recent case"
-    borderline_rule: null          # how a person is counted when the notes do not clearly show whether they meet the condition, set with the criteria (e.g. "count as not meeting it"); null = no rule: left out of the denominator and listed separately
+    borderline_rule: null          # how a person is counted when the notes leave genuinely open whether they meet the condition, set with the criteria (e.g. "count as not meeting it"); null = no rule: left out of the denominator and listed separately
     core: false                    # true on the hypothesis the plan marks as the core market hypothesis (at most one); see rules
     record_only: false             # true: recorded for the notes but not judged this cycle; criteria stay null (see rules)
     record_only_set_by: null       # founder | ai_default when record_only is true; null otherwise

@@ -32,11 +32,12 @@ Fact cells hold only what the note says: summaries without quotation marks, or t
 | Said they would buy it (intent only, not counted) | Said they would buy it |
 | Outside the segment (seems to be a private organisation) | Fact cell: the organisation facts the note gives; interpretation column: `[AI inference]` reads as a private organisation |
 | Budget: unknown | No information |
+| Unknown (a buyer's cell under a hypothesis about users only) | Not applicable |
 | Matches "did the task in the last 30 days" | Did the task on 2026-11-20 |
 
-An interpretation moved out of a fact cell keeps `[AI inference]` wherever it is written again, including the canvas change list and the learning report. Conditions, criteria, and question wording restated anywhere (column headers, judgment lines, sentences) go without quotation marks: plain text, or backticks if they need a marker.
+An interpretation moved out of a fact cell keeps `[AI inference]` wherever it is written again, including the canvas change list and the learning report. Conditions, criteria, and question wording restated anywhere (column headers, judgment lines, next actions, screening questions named inside a sentence) go without quotation marks: plain text, or backticks if they need a marker.
 
-Distinguish `No information` from `Did not mention the problem`. The first means it was not asked or not recorded; the second means it was asked and the fact was not there. Write `Not applicable` for a person inside the segment who does not meet a hypothesis's eligibility condition (e.g. did not do the task in the period counted): they stay in `done` and `by_role` but are left out of that hypothesis's denominator only. Note "drafter" after the role of a decision-maker who drafts or picks a purchase without approval authority.
+Distinguish `No information` from `Did not mention the problem`. The first means it was not asked or not recorded; the second means it was asked and the fact was not there. Write `Not applicable` in a cell under a hypothesis that is not about that person's role, and for a person inside the segment who does not meet a hypothesis's eligibility condition (e.g. did not do the task in the period counted): the latter stay in `done` and `by_role` but are left out of that hypothesis's denominator only. Note "drafter" after the role of a decision-maker who drafts or picks a purchase without approval authority.
 
 ## Pain strength criteria (words + actions)
 
@@ -88,19 +89,19 @@ Judge them in the same per-hypothesis table below. Actual behavior is `[Customer
 |---|---|---|---|---|---|---|
 | H1 | At least 4 of 6 eligible users (67%) with strong pain | 1 of 6 eligible (17%) or fewer | 6 (0; 0) | 4/6 | Supported | Check willingness to pay with a pre-payment experiment |
 | H2 | At least 2 of 3 eligible buyers (67%) with confirmed current spending; minimum 2 eligible | 0 of 3 | 2 (1; 0) | 1/2 (scaled support threshold: 2 of 2, rounded up from 1.33; scaled refutation threshold: 0 of 2) | Inconclusive | Add 2 more buyers |
-| H3 | At least 4 of 6 eligible users (67%) did the task themselves last month; unclear cases: no rule on the card | 2 of 6 or fewer | 5 (0; 1) | 3/5 (scaled support threshold: 4 of 5, rounded up from 3.33; scaled refutation threshold: 1 of 5, rounded down from 1.67) | Inconclusive | Add 1 user; ask the task-period question in screening |
+| H3 | At least 4 of 6 eligible users (67%) did the task themselves last month; unclear cases: no rule on the card | 2 of 6 or fewer | 5 (0; 1) | 3/5 (scaled support threshold: 4 of 5, rounded up from 3.33; scaled refutation threshold: 1 of 5, rounded down from 1.67) | Inconclusive | Add 1 user; ask in screening who does the task |
 
 Unclear whether the condition is met (listed separately, never dropped silently):
 
-| Hypothesis | ID | What the note shows / does not show | Card's rule for unclear cases | Counted as |
+| Hypothesis | ID | The point left open, and what the note says about it | Card's rule for unclear cases | Counted as |
 |---|---|---|---|---|
-| H3 | P4 | Did the task this year; the note does not say which month | None on the card | Out of the denominator (default when the card has no rule) |
+| H3 | P4 | Who did the task: the note says P4 or an assistant, depending on the week | None on the card | Out of the denominator (default when the card has no rule) |
 
 When the criteria were set: (e.g. 2026-11-02, experiment card v1). Not changed after seeing the results.
 
 If fewer people are eligible than planned, apply the card's ratios to the eligible count and round conservatively: the support threshold is rounded up and the refutation threshold is rounded down (e.g. planned 6, support at 4 or more, refute at 2 or fewer, 5 eligible: support 4 × 5/6 = 3.33 → 4 of 5; refutation 2 × 5/6 = 1.67 → 1 of 5; so 3/5 is Inconclusive). Write the rescaled thresholds with their unrounded values next to the judgment, e.g. `scaled support threshold: 4 of 5 (rounded up from 3.33)`. Below the card's minimum, the judgment is Inconclusive.
 
-If the notes do not clearly show whether a person meets a hypothesis's condition, count them by the card's pre-set rule for unclear cases and name the rule next to the judgment. If the card has none, leave them out of that hypothesis's denominator, list them in the table above with the reason, and say the card had no rule; the rescaled thresholds then apply to the smaller eligible count.
+List a person here only when the note leaves the condition genuinely open (vague, conflicting, or missing on the deciding point). A note that reports the relevant facts without repeating the condition's wording or period is not unclear: count that person normally, and do not list them. Count a genuinely unclear person by the card's pre-set rule for unclear cases and name the rule next to the judgment. If the card has none, leave them out of that hypothesis's denominator, list them in the table above with the reason, and say the card had no rule; the rescaled thresholds then apply to the smaller eligible count.
 
 If the criterion is counted relative to an event (e.g. "before writing code"), count people the event has not happened to as the experiment card says. If the card is silent, the official result uses everyone in the sample; show the version without them on a separate line as a sensitivity check.
 
