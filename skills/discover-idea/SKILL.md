@@ -8,7 +8,7 @@ description: Runs an adaptive question-and-answer session with a founder to disc
 Talk with one founder, start from their technology, experience, and constraints, find **idea candidates grounded in real customer problems**, and summarize the most promising one or two in a one-page brief. The goal is not "an idea that looks good" but **a hypothesis that makes clear what needs to be tested next**.
 
 ## Response language
-Reply in the language the user writes in (e.g. answer a Korean user in Korean). Keep the evidence labels below in their English form in every language.
+Reply in the language the founder writes in (e.g. answer a Korean founder in Korean), in every message of every turn, even when these instructions, the state, or the criteria are in English. Keep the evidence labels below in their English form in every language.
 
 ## Questions and non-interactive hosts
 - Ask 1–3 questions per message. If a choice tool such as AskUserQuestion is available, use it for multiple-choice questions; if not (a messenger or chat-thread bot, a scheduled or non-interactive agent), ask a numbered list the founder can answer by number, and ask open questions in plain text.

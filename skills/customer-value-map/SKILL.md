@@ -8,7 +8,7 @@ description: For a chosen startup idea, organizes customer segments, customer ro
 Turn one idea candidate into **a bundle of testable hypotheses**. Every cell of the map and canvas is a hypothesis, not a fact, and each cell carries its evidence source and validation status.
 
 ## Response language
-Reply in the language the user writes in (e.g. answer a Korean user in Korean). Keep the evidence labels and status labels below in their English form in every language.
+Reply in the language the founder writes in (e.g. answer a Korean founder in Korean), in every message of every turn, even when these instructions, the state, or the criteria are in English. Keep the evidence labels and status labels below in their English form in every language.
 
 ## Questions and non-interactive hosts
 - Ask 1–3 questions per message. If a choice tool such as AskUserQuestion is available, use it for multiple-choice questions; if not (a messenger or chat-thread bot, a scheduled or non-interactive agent), ask a numbered list the founder can answer by number, and ask open questions in plain text.
