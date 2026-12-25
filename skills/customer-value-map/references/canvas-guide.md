@@ -30,7 +30,7 @@ Fill in customer segments → value proposition → channels → customer relati
 
 - For lab technology, write technology maturity, IP ownership, technology transfer and license terms, and regulation and certification under key resources and key partners.
 - Attach an evidence label (`[Founder]` `[AI inference]` `[Public source]` `[Customer evidence]` `[Synthetic]`) and a validation status (`Untested` / `Partly supported` / `Refuted`) to every cell.
-- Manage the canvas with a version (v0, v1…) and date. Record cells changed after interviews as "Change: before → after, grounds (with denominator)".
+- Manage the canvas with a version (v0, v1…) and date. Record cells changed after a test as "Change: before → after, grounds (with denominator)".
 
 ## Market type (judge and note in one line)
 

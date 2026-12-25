@@ -83,6 +83,15 @@ One row = one independent person or session. Record what they did, not what they
 
 Judge them in the same per-hypothesis table below. Actual behavior is `[Customer evidence]`; an intention written in the log is not.
 
+## Other tests (public data, search volume, landing page, sale or pilot)
+
+One row = one test and source.
+
+| Test | Hypothesis | Method and source | Dates | Counted (unit) | Excluded and why | Result | Evidence label | What is judged |
+|---|---|---|---|---|---|---|---|---|
+| T1 | H1 | `existing_spending`, two marketplaces | 2026-12-02 to 12-03 | 30 listings | 4, a different job | 21/30 with 5 or more completed orders | [Public source] | A market claim: people already pay for this job |
+| T2 | H2 | `landing_page`, one search ad | 2026-12-05 to 12-15 | 200 visitors | 6, own visits | 3 orders /200 | [Customer evidence] | This offer, at this price, to these visitors |
+
 ## Per-hypothesis judgment
 
 | Hypothesis | Pre-set support criterion | Pre-set refutation criterion | Eligible (not applicable; unclear) | Result (eligible denominator) | Judgment | Next action |
@@ -127,7 +136,7 @@ If the criterion is counted relative to an event (e.g. "before writing code"), c
 If you redraw and output the BMC, put `Business Model Canvas: Strategyzer.com (CC BY-SA)` directly below the canvas.
 
 ## Report format (order to show everything at once)
-1. Input summary: N notes and N experiment logs, N independent customers (by role), notes excluded and why (mock interviews, personal information not removed, etc.), and the number of out-of-segment interviews with an operations note that recruiting screening missed the segment condition
+1. Input summary: N notes and N test logs, N independent customers (by role; interviews only), notes or items excluded and why (mock interviews, personal information not removed, etc.), and the number of out-of-segment interviews with an operations note that recruiting screening missed the segment condition. A cycle without interviews leaves out items 2 and 3 and every interview count, and starts with the test table
 2. Participant × hypothesis table
 3. Pattern table
 4. Per-hypothesis judgment

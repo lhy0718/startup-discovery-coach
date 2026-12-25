@@ -36,7 +36,7 @@ Starting with the highest-priority pains and gains, write the offerings that rea
 - If one feature reaches several items, attach it first to the single most important one.
 
 ## 3. Levels of fit (different levels of evidence)
-1. Problem–solution fit: customers actually experience the pain, and our approach targets that pain (interviews, observation).
+1. Problem–solution fit: customers actually experience the pain, and our approach targets that pain (past behavior, observation, sign-ups or orders).
 2. Product–market fit: customers actually use it, use it again, and the effect is measured (usage records).
 3. Business model fit: customers keep paying, and that money exceeds the costs (payments, renewals, unit economics).
 
@@ -44,13 +44,13 @@ Do not claim the next level with evidence from the previous one.
 
 ## 4. First-segment comparison table
 
-Look at each candidate segment from three sides. In each cell, write a one-line justification before any score, and attach a denominator showing how many people you met to reach that judgment.
+Look at each candidate segment from three sides. In each cell, write a one-line justification before any score, and attach a denominator showing how many people, orders, or listings the judgment rests on.
 
-| Segment | Customer side: how big and frequent is the pain | Customer side: do they already spend money or time on this job | Founder side: how many can you meet within the next month | Founder side: can you deliver a useful result with what you have now | What comes next: does winning this segment carry over to the next one | Denominator and evidence label for the grounds |
+| Segment | Customer side: how big and frequent is the pain | Customer side: do they already spend money or time on this job | Founder side: how many can you reach within the next month, and where | Founder side: can you deliver a useful result with what you have now | What comes next: does winning this segment carry over to the next one | Denominator and evidence label for the grounds |
 |---|---|---|---|---|---|---|
 
 - Segments whose current alternative is good enough get filtered out in the pain column. For competitive information, see the alternatives and competition table from step 3.
-- For a segment where you have met 0 customers, even if the cells are filled, leave them as `[AI inference]` or `[Founder]` and write "no customer evidence" below the comparison table.
+- For a segment with no customer evidence yet, even if the cells are filled, leave them as `[AI inference]`, `[Founder]`, or `[Public source]` and write "no customer evidence" below the comparison table.
 - The founder makes the choice.
 
 ## 5. Market size (bottom-up)

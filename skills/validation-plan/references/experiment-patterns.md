@@ -5,18 +5,21 @@
 ```
 Hypothesis ID:
 Hypothesis:            [Customer segment] faces [problem] in [situation] and spends [cost] on [alternative].
-Method:                (interview / observation / landing page / manual delivery / pre-payment …)
-Target and sample:     (who, how many, through which channel; separate by role; the N below is taken from the interview target set first)
+Method:                (existing_spending / search_volume / landing_page / sale_or_pilot / interviews / other; see `test-methods.md`)
+What is judged:        a claim about the market (public data) / a claim about this product (customers' own actions) / the problem and past behavior (interviews)
+Target and sample:     (who or what, how many, through which channel; for interviews, separate by role; the N below is taken from the sample target set first)
+Stop rule:             (target reached, or end date YYYY-MM-DD, whichever comes first; the smallest sample that can be judged)
 Core market hypothesis: yes / no   (at most one per plan; `core: true` in the cycle state)
 Metric:                (something countable as behavior, not statements)
 Eligible:              (who is in the denominator: inside the segment and meeting the condition, e.g. did the task themselves in the period counted; for decision-makers, whether people who draft or pick without approval authority count; for a segment defined by headcount, whether the count includes the owner)
-Support criterion (pre-set):     Supported if at least k of n eligible people (x%) do [action].
+Support criterion (pre-set):     Supported if at least k of n eligible people (x%) do [action]. (For another unit, "k of n" visitors, orders, listings, or terms.)
 Refutation criterion (pre-set):  Refuted if m of n eligible (y%) or fewer. In between is inconclusive → rerun or add to the sample.
 Minimum eligible:      (below this many eligible people, the result is Inconclusive; if fewer are eligible than n but at least this many, apply the same ratios to the eligible count, rounding the support threshold up and the refutation threshold down)
 Applies to / does not apply to:  (if the criterion is relative to an event such as "before writing code": how people the event has not happened to are counted — out of the denominator, or counted separately)
 Unclear cases (pre-set):  (how a person is counted when the notes leave genuinely open whether they meet the condition, i.e. vague, conflicting, or missing on the deciding point, not merely silent about the condition's wording or period: count as not meeting it / leave out of the denominator / count as meeting it only if the note shows X. Fixed with the criteria; never changed after results. If left empty, such people are left out of the denominator and listed separately)
 Screening and splitting questions: (guide question numbers that decide eligibility, and that ask about any distinction the judgment depends on)
-Evidence rung targeted: (past-behavior statement / observation and work artifacts / time investment / actual use / payment)
+Evidence rung targeted: (market data only / past-behavior statement / observation and work artifacts / time investment / actual use / payment)
+Needs the founder's yes each time: (publishing, posting, contacting, ads, taking money: list each act)
 Cost, duration, owner:
 Date written:
 ```
@@ -51,14 +54,14 @@ Pooling several records into per-hypothesis judgments is handled by the `intervi
 | Technique | What it checks | Caution |
 |---|---|---|
 | Clickable mockup | Understanding of the flow, interest | Clicks are weak evidence |
-| Explainer or waitlist landing page | Interest, willingness to leave contact details | Measure each traffic source separately |
+| Landing page, with the price shown | Interest, sign-ups, orders at that price | Measure each traffic source separately; without a price it shows interest only |
 | Manual delivery | Value delivery, repeat requests | Scalability is a separate hypothesis |
 | Faked automation with a person handling it behind the scenes | The value of the automated experience | Disclose when needed that a person handles it. Do not mislead |
 | Reservation, conditional purchase, pre-payment | Willingness to pay | State what you can actually deliver and the refund terms. No false selling |
 | Pilot contract | Organizational willingness to adopt | Agree on success criteria before the contract |
 
 ## Price and revenue validation
-- First, confirm through interviews what they currently spend (tools, outsourcing, and labor they already pay for) and the approval path.
+- First, confirm what they currently spend (tools, outsourcing, and labor they already pay for), from public listings and prices or from interviews, and, for organizations, the approval path.
 - Then strengthen the evidence from a paid offer → a contract or actual payment. Wished-for price answers are weak evidence.
 - Test the revenue model (subscription, per seat, usage-based, license, transaction fee) separately from the price figure.
 - Include cost per customer (APIs and LLMs, infrastructure, storage, support) and look at contribution margin, customer acquisition cost, and retention. Do not stretch customer lifetime value out from early data.

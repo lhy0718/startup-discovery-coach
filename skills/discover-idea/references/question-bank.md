@@ -11,7 +11,7 @@ Pick only the questions that fit the situation. Skip questions that have already
 
 **Experience and access**
 - Which industries or workplaces have you experienced from the inside?
-- How many potential customers or industry practitioners could you contact right now for a 30-minute conversation? In what fields?
+- Which potential customers could you reach now, and through what (people you know, a community you belong to, a marketplace, an audience)?
 
 **Resources and constraints**
 - How many hours a week can you spend on this over the next six months?
@@ -45,8 +45,8 @@ Pick only the questions that fit the situation. Skip questions that have already
 - Could the people with this problem feel that what they use now is "good enough"? What would make you think so?
 - Are the actual users different from the people who pay? How important would the payer consider this problem?
 - Why do you think large companies or existing vendors have not built the same thing?
-- Concretely, how would you contact 10 of these customers within a month?
-- If you met 5 customers and none of them mentioned this problem, what would you do?
+- Concretely, how would you get this in front of 10 of these customers within a month?
+- What result would make you drop this idea?
 
 ## Do not use (leading questions)
 - "Would you use a product like this?"

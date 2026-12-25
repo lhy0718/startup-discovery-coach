@@ -30,6 +30,7 @@ No material carrying NonCommercial (NC) or NoDerivatives (ND) terms was used. Fo
 | discover-idea/SKILL.md principle 3 (no leading questions) | Ask about specific past facts instead of future intentions | S10, S11 | All rights reserved | Concept only |
 | discover-idea/SKILL.md steps 2–4 | Start from customer problems, form hypotheses, and look for disconfirmation first | S1 | All rights reserved | Concept only |
 | discover-idea/references/question-bank.md | Questions centered on past cases, list of leading questions | S10, S11 | All rights reserved | Concept only; questions written by us |
+| discover-idea/references/search-guide.md | Four starting points, search card, signals and misleading signs, access rules | (original, general concepts) | CC BY 4.0 | — |
 | discover-idea/references/idea-scoring.md | Candidate comparison criteria, disconfirmation scenarios | (original) | MIT/CC BY 4.0 | — |
 | customer-value-map/SKILL.md 1 (customer roles) | Separating the person who uses, pays, and decides | S1 | All rights reserved | Concept only |
 | customer-value-map/SKILL.md 3 (alternatives and competition table) | Widening alternatives to every way customers do the job today; reasons not to switch (habit, anxiety) | S2, S9 | All rights reserved | Concept only |
@@ -44,6 +45,7 @@ No material carrying NonCommercial (NC) or NoDerivatives (ND) terms was used. Fo
 | validation-plan/references/experiment-patterns.md experiment card | Writing down hypothesis, method, metric, and criteria before the experiment | S6, S12 | All rights reserved | Concept only; field layout written by us |
 | validation-plan/references/experiment-patterns.md learning record | Recording observations, interpretation, and next action after the experiment | S7 | All rights reserved | Concept only; field layout written by us |
 | validation-plan/references/experiment-patterns.md stages and techniques | Pretotypes; criterion sentences that name the target and the action | S12 | All rights reserved | Concept only |
+| validation-plan/references/test-methods.md | Testing with a small real offer (landing page, sale) before building; measuring actions instead of opinions | S6, S12 | All rights reserved | Concept only; method table, market and product claims, and approval rules written by us |
 | validation-plan/references/interview-guide.md | Story-based questions, past behavior, asking for introductions | S10, S11 | All rights reserved | Concept only; questions written by us |
 | question-check/SKILL.md, references/question-rules.md | Judging future-tense, opinion, yes/no, solution-leading, and double-barreled questions; question order | S9, S10, S11 | All rights reserved | Concept only; judgment table and examples written by us |
 | interview-analysis/SKILL.md, references/analysis-templates.md | Judging words and actions together, fixing criteria in advance, learning records | S7, S9, S10 | All rights reserved | Concept only; strength criteria and tables written by us |
@@ -52,6 +54,7 @@ No material carrying NonCommercial (NC) or NoDerivatives (ND) terms was used. Fo
 | learning-report/SKILL.md 4–5 | Separating technology risk from market risk; grounds for Go / No-Go / Not yet | (original) | MIT/CC BY 4.0 | — |
 | discovery-cycle/SKILL.md, references/stage-gates.md | Running discovery as repeated loops of hypothesis → test → learn, with a decision point at the end of each loop | S1, S7 | All rights reserved | Concept only; stage list and gate conditions written by us |
 | discovery-cycle/references/stage-gates.md frozen criteria | Fixing decision criteria before seeing results | S6 | All rights reserved | Concept only; the "new hypothesis instead of edited criteria" rule is ours |
+| discovery-cycle/references/method-log.md | Keeping a log of which search and test methods were tried and what came of them | (original, general concept) | CC BY 4.0 | — |
 | discovery-cycle/references/state-format.md | Saving and resuming work state (file, project memory, pasteable block) | (original, general software concept) | CC BY 4.0 | — |
 | discovery-cycle/SKILL.md, references/state-format.md, references/stage-gates.md dry runs and `[Synthetic]` label | Keeping trial runs on made-up data apart from real results | (original, general concept) | MIT/CC BY 4.0 | — |
 | discovery-cycle/SKILL.md, references/stage-gates.md, validation-plan/SKILL.md criteria approval (`criteria_approved`) | Criteria count only once the owner of the decision signs off | (original, general concept) | MIT/CC BY 4.0 | — |
