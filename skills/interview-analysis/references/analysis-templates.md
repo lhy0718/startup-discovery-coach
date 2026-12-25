@@ -90,12 +90,19 @@ Judge them in the same per-hypothesis table below. Actual behavior is `[Customer
 | H1 | At least 4 of 6 eligible users (67%) with strong pain | 1 of 6 eligible (17%) or fewer | 6 (0; 0) | 4/6 | Supported | Check willingness to pay with a pre-payment experiment |
 | H2 | At least 2 of 3 eligible buyers (67%) with confirmed current spending; minimum 2 eligible | 0 of 3 | 2 (1; 0) | 1/2 (scaled support threshold: 2 of 2, rounded up from 1.33; scaled refutation threshold: 0 of 2) | Inconclusive | Add 2 more buyers |
 | H3 | At least 4 of 6 eligible users (67%) did the task themselves last month; unclear cases: no rule on the card | 2 of 6 or fewer | 5 (0; 1) | 3/5 (scaled support threshold: 4 of 5, rounded up from 3.33; scaled refutation threshold: 1 of 5, rounded down from 1.67) | Inconclusive | Add 1 user; ask in screening who does the task |
+| H4 | At least 4 of 6 eligible users (67%) asked a colleague for help last month | 2 of 6 or fewer | 6 with P3, 5 without P3 (0; 0) | With P3: 4/6, Supported. Without P3: 3/5, Inconclusive (scaled support threshold: 4 of 5, rounded up from 3.33; scaled refutation threshold: 1 of 5, rounded down from 1.67) | Inconclusive (the two counts differ) | Confirm whether P3 is in the segment |
 
 Unclear whether the condition is met (listed separately, never dropped silently):
 
 | Hypothesis | ID | The point left open, and what the note says about it | Card's rule for unclear cases | Counted as |
 |---|---|---|---|---|
 | H3 | P4 | Who did the task: the note says P4 or an assistant, depending on the week | None on the card | Out of the denominator (default when the card has no rule) |
+
+Uncertain whether the person belongs to the segment (count each judgment with and without them; if the two judgments differ, the official one is Inconclusive):
+
+| Hypothesis | ID | The point left open, and what the note says about it | Judgment with them | Judgment without them | Official judgment | What would settle it |
+|---|---|---|---|---|---|---|
+| H4 | P3 | `[AI inference]` Whether the lab is public: the note does not say | 4/6, Supported | 3/5, Inconclusive | Inconclusive | Confirming whether P3's lab is public |
 
 When the criteria were set: (e.g. 2026-11-02, experiment card v1). Not changed after seeing the results.
 
@@ -126,7 +133,7 @@ If you redraw and output the BMC, put `Business Model Canvas: Strategyzer.com (C
 4. Per-hypothesis judgment
 5. New hypotheses
 6. Canvas change list
-7. Limitations: sample size, sample bias (share of acquaintances and friendly participants), question problems (e.g. a missing screening question), classifications labeled `[AI inference]`, people counted by a rule for unclear cases (or left out because the card had none), and sensitivity lines (a different classification or date reading; a count that includes stated intentions, never shown next to the judgment)
+7. Limitations: sample size, sample bias (share of acquaintances and friendly participants), question problems (e.g. a missing screening question), classifications labeled `[AI inference]`, people counted by a rule for unclear cases (or left out because the card had none), people whose place in the segment is uncertain (with both counts), and sensitivity lines (a different role classification or date reading; a count that includes stated intentions, never shown next to the judgment)
 
 ## References (principles only; no text copied)
 - Strategyzer, Learning Card: https://www.strategyzer.com/library/capture-customer-insights-and-actions-with-the-learning-card

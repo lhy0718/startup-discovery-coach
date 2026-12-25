@@ -22,7 +22,7 @@ Number of experiments:         N (n interviews, m other experiments)
 | 1 | H1 … | 8 practitioners, interviews | At least 5 of 8 with strong pain | 3/8 | Refuted | Segment A → B | Pivot | H1' … |
 | 2 | H1' … | … | … | … | … | … | … | … |
 
-Carry over each judgment exactly as made by the criteria set before that cycle began. When fewer people were eligible than planned, carry the analysis's rescaled thresholds as written (support rounded up, refutation rounded down, e.g. `scaled support threshold: 4 of 5 (rounded up from 3.33)`). Carry the unclear cases as the analysis counted them: by the card's rule for unclear cases (name it), or, if the card had none, out of the denominator, listed with the reason and the note that the card had no rule. Write the pre-set criterion in this table as plain text, without quotation marks; an interpretation in the model-change column keeps `[AI inference]`. "Kind of change" is the founder's call; a suggested kind from the coach is marked `[AI inference]`, and the mark stays when the row is copied into a revision table (e.g. v1.1: `| Kind of change | [AI inference] small improvement → [AI inference] pivot | founder's answer on the segment |`). Write `Not applicable` in a cell that does not apply to the row, not `unknown`.
+Carry over each judgment exactly as made by the criteria set before that cycle began. When fewer people were eligible than planned, carry the analysis's rescaled thresholds as written (support rounded up, refutation rounded down, e.g. `scaled support threshold: 4 of 5 (rounded up from 3.33)`). Carry the unclear cases as the analysis counted them: by the card's rule for unclear cases (name it), or, if the card had none, out of the denominator, listed with the reason and the note that the card had no rule. When a judgment differs depending on whether an uncertain person is in the segment, write `Inconclusive` in the judgment column and both counts in the observation column, with the ID and what would settle it (e.g. `with P3 4/6, Supported; without P3 3/5, Inconclusive; settled by confirming whether P3's lab is public`). Write the pre-set criterion in this table as plain text, without quotation marks; an interpretation in the model-change column keeps `[AI inference]`. "Kind of change" is the founder's call; a suggested kind from the coach is marked `[AI inference]`, and the mark stays when the row is copied into a revision table (e.g. v1.1: `| Kind of change | [AI inference] small improvement → [AI inference] pivot | founder's answer on the segment |`). Write `Not applicable` in a cell that does not apply to the row, not `unknown`.
 
 ## 3. What we dropped (negative results)
 | Hypothesis, segment, or feature | When dropped | Grounds (denominator) | Conditions for revisiting |
@@ -66,6 +66,7 @@ Reason for the choice:
 - Sample size and bias (share of acquaintances and friendly participants):
 - Experiments run without criteria:
 - Results with no record or no denominator:
+- People whose place in the segment is uncertain (ID, the judgments that depend on them, what would settle it):
 
 ## References (principles only; no text copied)
 - Eric Ries, "Pivot, don't jump to a new vision": https://www.startuplessonslearned.com/2009/06/pivot-dont-jump-to-new-vision.html
