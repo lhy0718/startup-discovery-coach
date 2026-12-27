@@ -1,6 +1,6 @@
 {
   "name": "startup-discovery-coach",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "An AI coach that helps founders find a startup idea through questions and research, starting from their own experience, products that earn money, work people pay others to do, or public complaints, and then test it in a resumable cycle: customer value map and BMC draft, validation plan, tests with pre-set criteria (existing spending, search volume, priced landing pages, real sales or pilots, or interviews), analysis, and a learning report. Interviews are optional. Keeps evidence levels separate and a log of which methods were tried. Works in bots and non-interactive agents. Replies in the user's language (English, Korean, and others).",
   "author": {
     "name": "startup-discovery-coach contributors"

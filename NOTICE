@@ -3,7 +3,8 @@ Copyright (c) 2026 startup-discovery-coach contributors
 
 Licenses
 - Skill definitions (skills/*/SKILL.md) and plugin configuration: MIT (see LICENSE)
-- Documentation (README.md, README.ko.md, skills/*/references/*.md): CC BY 4.0
+- Documentation (README.md, README.ko.md, skills/*/references/*.md, chat/*.md):
+  CC BY 4.0
   https://creativecommons.org/licenses/by/4.0/
 - Exception: skills/customer-value-map/references/canvas-guide.md is an
   adaptation based on the Business Model Canvas (Strategyzer.com, Creative

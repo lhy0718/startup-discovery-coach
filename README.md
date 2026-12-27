@@ -2,11 +2,22 @@
 
 한국어: [README.ko.md](README.ko.md)
 
-An AI coach plugin for Claude Code that helps a founder find a startup idea through questions and research, then carries it on to a customer value map and business model draft, a validation plan, tests, analysis, and a learning report. Customer interviews are one way to test an idea, not a requirement. Every output separates what the founder said, what the AI inferred, what public sources say, and what real customers did. The skills reply in the user's language: ask in Korean and they answer in Korean.
+A set of AI coach skills that helps a founder find a startup idea through questions and research, then carries it on to a customer value map and business model draft, a validation plan, tests, analysis, and a learning report. Customer interviews are one way to test an idea, not a requirement. Every output separates what the founder said, what the AI inferred, what public sources say, and what real customers did. The skills reply in the user's language: ask in Korean and they answer in Korean. They are plain `SKILL.md` files: Claude Code installs them as a plugin, other agents read the same files from a skills folder, and a short version can be pasted into a chat-only AI.
 
 ## Installation
 
-This repository is also a single-plugin marketplace. In Claude Code, add the marketplace and then install the plugin:
+Choose by the kind of AI you use. Every route uses the same files in `skills/`.
+
+| Your AI | Route | What you get |
+|---|---|---|
+| Claude Code | Plugin (A) | Everything |
+| Codex, Antigravity, Cursor, GitHub Copilot, OpenCode | Copy the skill folders (B) | Everything the agent's own tools allow |
+| Gemini on the web | Upload the skill folders (C) | Single skills; not tested |
+| A chat without skills or files (e.g. free ChatGPT) | Paste one text (D) | One short session, not the full cycle |
+
+### A. Claude Code
+
+This repository is also a single-plugin marketplace. Add the marketplace and then install the plugin:
 
 ```
 /plugin marketplace add lhy0718/startup-discovery-coach
@@ -22,7 +33,42 @@ claude plugin install startup-discovery-coach@startup-discovery-coach
 
 On Claude Code 2.1.275 or later, one step also works: `/plugin install startup-discovery-coach --marketplace lhy0718/startup-discovery-coach`.
 
-After installing, start a new session and ask something like "Help me find a startup idea based on my technology".
+### B. Agents that read `.agents/skills/`
+
+The documentation of [Codex](https://learn.chatgpt.com/docs/build-skills), [Antigravity](https://antigravity.google/docs/skills.md), [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), and [OpenCode](https://opencode.ai/docs/skills/) lists this folder; Cursor reads it too. In the folder you will work in:
+
+```
+git clone https://github.com/lhy0718/startup-discovery-coach.git
+mkdir -p .agents/skills
+cp -R startup-discovery-coach/skills/. .agents/skills/
+```
+
+Copy all seven folders side by side, because the skills read each other's files. Without git, download the repository as a zip from GitHub and copy the folders inside `skills/`.
+
+`npx skills add lhy0718/startup-discovery-coach` (a third-party installer by Vercel Labs) should do the same. It was not tested here, and it sends usage data by default; put `DISABLE_TELEMETRY=1` before the command to turn that off (this also turns off its security-audit lookup).
+
+### C. Gemini on the web
+
+[Gemini's help page](https://support.google.com/gemini/answer/17094296) describes uploading a folder or zip that has a `SKILL.md` at its top level, so upload the folders inside `skills/` one at a time, starting with `discover-idea` and `validation-plan`. Skills uploaded this way may not be able to read each other's files. Whether free accounts can upload skills was not confirmed.
+
+### D. A chat without skills
+
+Paste the whole text of [chat/short-session.md](chat/short-session.md) into a new chat, or upload the file, and add your idea in one line. It covers one short session: questions about the idea, whether people already pay for the job, three reasons the idea could be wrong, one experiment card, and notes to carry over. It replies in your language. The full cycle needs an AI that reads skills.
+
+### Start
+
+Open a new session and ask something like "Help me find a startup idea based on my technology". With little time, say so and name what you want, e.g. "I have 45 minutes and one idea. Ask at most five questions, look for at most five products people already pay for, give three reasons it could be wrong, then make one experiment card."
+
+### What was tested, and what depends on your AI
+
+Tested on 2026-12-27 with made-up founders, from the first questions to one experiment card, in Korean: Claude Code 2.1.358 (Sonnet 5.6), Codex CLI 0.180.0, Antigravity CLI 1.6.4, and the pasted text with a model that had no tools. Not tested: Cursor, GitHub Copilot, OpenCode, Gemini on the web, ChatGPT on the web.
+
+| If your AI cannot | You lose |
+|---|---|
+| Search the web and open pages | The search for products and prices. The coach gives you search words, and you look and paste what you found |
+| Save files | The saved state, cards, and method log. The coach prints a state block to copy into the next conversation |
+| Show choice dialogs | Nothing but convenience: choices come as a numbered list |
+| Read skill folders | The full cycle: only the short session (D) is left |
 
 ## Flow
 
@@ -69,8 +115,8 @@ The skills also run in hosts where nobody answers right away: a bot attached to 
 
 **Ways to install**
 
-- **As a plugin**: install it as shown under Installation. Cross-skill references use `${CLAUDE_PLUGIN_ROOT}`.
-- **By copying the skill folders**: copy every folder under `skills/` into the bot's or agent's skills directory (e.g. `<bot home>/skills/discovery-cycle/SKILL.md`), keeping them side by side. When `${CLAUDE_PLUGIN_ROOT}` is not set, the skills find each other through relative paths such as `../discover-idea/...`, so copy all seven folders together.
+- **As a plugin**: install it as shown under Installation. The skills find each other through relative paths such as `../discover-idea/...`, or `${CLAUDE_PLUGIN_ROOT}` where the host sets it.
+- **By copying the skill folders**: copy every folder under `skills/` into the bot's or agent's skills directory (e.g. `<bot home>/skills/discovery-cycle/SKILL.md`), keeping them side by side. The relative paths work only when all seven folders are copied together.
 
 **Where the cycle state is saved** (files when the working folder is writable, otherwise a state block)
 
@@ -86,7 +132,7 @@ Covers a guided cycle that can resume across sessions, and everything from disco
 ## License
 
 - Skill definitions (`skills/*/SKILL.md`) and plugin configuration: [MIT](LICENSE)
-- Documentation (this README, README.ko.md, and `skills/*/references/*.md`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Documentation (this README, README.ko.md, `skills/*/references/*.md`, and `chat/*.md`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Exception: `skills/customer-value-map/references/canvas-guide.md` is an adaptation based on the Business Model Canvas (Strategyzer.com, CC BY-SA) and is therefore licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Attribution and trademark notices are in [NOTICE](NOTICE); a section-by-section source table is in [SOURCES.md](SOURCES.md).

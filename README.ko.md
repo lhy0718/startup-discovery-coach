@@ -2,11 +2,22 @@
 
 English: [README.md](README.md)
 
-질문과 조사로 창업 아이템을 찾고, 고객 가치 지도와 사업 모델 초안, 검증 계획, 시험, 분석, 학습 보고까지 이어 주는 AI 코치 플러그인입니다(Claude Code용). 고객 인터뷰는 아이템을 시험하는 방법 가운데 하나이며 필수가 아닙니다. 스킬 본문은 영어로 쓰여 있지만, 사용자가 한국어로 말하면 한국어로 답합니다. 모든 결과물에서 창업자 진술, AI 추론, 공개 자료, 실제 고객 증거를 구분합니다.
+질문과 조사로 창업 아이템을 찾고, 고객 가치 지도와 사업 모델 초안, 검증 계획, 시험, 분석, 학습 보고까지 이어 주는 AI 코치 스킬 모음입니다. 고객 인터뷰는 아이템을 시험하는 방법 가운데 하나이며 필수가 아닙니다. 스킬 본문은 영어로 쓰여 있지만, 사용자가 한국어로 말하면 한국어로 답합니다. 스킬은 평범한 `SKILL.md` 파일이라 Claude Code에는 플러그인으로 설치하고, 다른 에이전트는 같은 파일을 스킬 폴더에서 읽으며, 채팅만 되는 AI에는 짧은 판을 붙여 넣어 쓸 수 있습니다. 모든 결과물에서 창업자 진술, AI 추론, 공개 자료, 실제 고객 증거를 구분합니다.
 
 ## 설치
 
-이 저장소는 플러그인 하나짜리 마켓플레이스이기도 합니다. Claude Code에서 마켓플레이스를 추가한 뒤 플러그인을 설치합니다.
+쓰는 AI에 맞춰 고릅니다. 어느 방법이든 `skills/`의 같은 파일을 씁니다.
+
+| 쓰는 AI | 방법 | 쓸 수 있는 범위 |
+|---|---|---|
+| Claude Code | 플러그인 (A) | 전체 |
+| Codex, Antigravity, Cursor, GitHub Copilot, OpenCode | 스킬 폴더 복사 (B) | 그 에이전트의 도구가 허용하는 전부 |
+| Gemini 웹 | 스킬 폴더 올리기 (C) | 스킬 하나씩. 시험하지 않음 |
+| 스킬이나 파일을 못 읽는 채팅(예: 무료 ChatGPT) | 글 하나 붙여 넣기 (D) | 짧은 세션 한 번. 전체 사이클은 안 됨 |
+
+### A. Claude Code
+
+이 저장소는 플러그인 하나짜리 마켓플레이스이기도 합니다. 마켓플레이스를 추가한 뒤 플러그인을 설치합니다.
 
 ```
 /plugin marketplace add lhy0718/startup-discovery-coach
@@ -22,7 +33,42 @@ claude plugin install startup-discovery-coach@startup-discovery-coach
 
 Claude Code 2.1.275 이상에서는 `/plugin install startup-discovery-coach --marketplace lhy0718/startup-discovery-coach` 한 줄로도 설치할 수 있습니다.
 
-설치한 뒤 새 세션을 열고 "내 기술로 창업 아이템 찾아줘"처럼 요청하면 됩니다.
+### B. `.agents/skills/`를 읽는 에이전트
+
+[Codex](https://learn.chatgpt.com/docs/build-skills), [Antigravity](https://antigravity.google/docs/skills.md), [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [OpenCode](https://opencode.ai/docs/skills/)의 공식 문서에 이 폴더가 나와 있고, Cursor도 이 폴더를 읽습니다. 작업할 폴더에서 다음과 같이 합니다.
+
+```
+git clone https://github.com/lhy0718/startup-discovery-coach.git
+mkdir -p .agents/skills
+cp -R startup-discovery-coach/skills/. .agents/skills/
+```
+
+스킬끼리 서로의 파일을 읽으므로 일곱 폴더를 나란히 모두 복사하세요. git이 없으면 GitHub에서 저장소를 zip으로 내려받아 `skills/` 안의 폴더를 복사하면 됩니다.
+
+`npx skills add lhy0718/startup-discovery-coach`(Vercel Labs가 만든 외부 설치 도구)로도 될 것으로 보이지만 여기서 시험하지 않았습니다. 이 도구는 기본으로 사용 정보를 보내므로, 끄려면 명령 앞에 `DISABLE_TELEMETRY=1`을 붙이세요(보안 점검 조회도 함께 꺼집니다).
+
+### C. Gemini 웹
+
+[Gemini 도움말](https://support.google.com/gemini/answer/17094296)은 맨 위에 `SKILL.md`가 있는 폴더나 zip을 올리는 방법을 안내합니다. 그래서 `skills/` 안의 폴더를 하나씩 올려야 하며, `discover-idea`와 `validation-plan`부터 올리면 됩니다. 이렇게 올린 스킬은 서로의 파일을 읽지 못할 수 있습니다. 무료 계정에서도 올릴 수 있는지는 확인하지 못했습니다.
+
+### D. 스킬을 못 읽는 채팅
+
+[chat/short-session.md](chat/short-session.md)의 글 전체를 새 채팅에 붙여 넣거나 파일로 올리고, 아이디어를 한 줄로 덧붙입니다. 글은 영어지만 한국어로 말하면 한국어로 답합니다. 짧은 세션 한 번을 다룹니다: 아이디어에 대한 질문, 사람들이 이미 그 일에 돈을 쓰는지, 아이디어가 틀릴 수 있는 이유 세 가지, 실험 카드 한 장, 다음에 이어 갈 메모. 전체 사이클에는 스킬을 읽는 AI가 필요합니다.
+
+### 시작하기
+
+새 세션을 열고 "내 기술로 창업 아이템 찾아줘"처럼 요청합니다. 시간이 짧으면 시간과 원하는 결과를 함께 말하세요. 예: "45분 있고 아이디어가 하나 있어. 질문은 다섯 개까지만 하고, 사람들이 이미 돈을 쓰는 제품을 다섯 개까지 찾고, 틀릴 수 있는 이유 세 가지를 말한 다음 실험 카드 한 장을 만들어 줘."
+
+### 시험한 것과 AI에 따라 달라지는 것
+
+2026-12-27에 꾸며낸 창업자로 첫 질문부터 실험 카드 한 장까지 한국어로 시험했습니다: Claude Code 2.1.358(Sonnet 5.6), Codex CLI 0.180.0, Antigravity CLI 1.6.4, 도구가 없는 모델에 글을 붙여 넣은 경우. 시험하지 않은 것: Cursor, GitHub Copilot, OpenCode, Gemini 웹, ChatGPT 웹.
+
+| AI가 못 하는 것 | 잃는 것 |
+|---|---|
+| 웹 검색과 페이지 열기 | 제품과 가격 조사. 코치가 검색어를 주면 직접 찾아 붙여 넣습니다 |
+| 파일 저장 | 저장된 상태, 카드, 방법 기록. 다음 대화에 붙여 넣을 상태 블록을 대신 보여 줍니다 |
+| 선택지 창 | 편의뿐입니다. 선택지는 번호 목록으로 나옵니다 |
+| 스킬 폴더 읽기 | 전체 사이클. 짧은 세션(D)만 쓸 수 있습니다 |
 
 ## 흐름
 
@@ -69,8 +115,8 @@ Claude Code 2.1.275 이상에서는 `/plugin install startup-discovery-coach --m
 
 **설치 방식**
 
-- **플러그인으로**: 위 '설치'대로 설치합니다. 스킬 간 참조는 `${CLAUDE_PLUGIN_ROOT}`를 씁니다.
-- **스킬 폴더 복사로**: `skills/` 아래 폴더를 봇·에이전트의 스킬 디렉터리(예: `<봇 홈>/skills/discovery-cycle/SKILL.md`)에 나란히 복사합니다. `${CLAUDE_PLUGIN_ROOT}`가 없으면 `../discover-idea/...` 같은 상대 경로로 서로를 찾으므로 일곱 폴더를 함께 복사하세요.
+- **플러그인으로**: 위 '설치'대로 설치합니다. 스킬은 `../discover-idea/...` 같은 상대 경로로 서로를 찾고, 환경이 `${CLAUDE_PLUGIN_ROOT}`를 정해 두면 그 경로도 씁니다.
+- **스킬 폴더 복사로**: `skills/` 아래 폴더를 봇·에이전트의 스킬 디렉터리(예: `<봇 홈>/skills/discovery-cycle/SKILL.md`)에 나란히 복사합니다. 상대 경로는 일곱 폴더를 함께 복사해야 통합니다.
 
 **사이클 상태 저장 위치** (작업 폴더에 쓸 수 있으면 파일, 아니면 상태 블록)
 
@@ -86,7 +132,7 @@ Claude Code 2.1.275 이상에서는 `/plugin install startup-discovery-coach --m
 ## 라이선스
 
 - 스킬 정의(`skills/*/SKILL.md`)와 플러그인 설정: [MIT](LICENSE)
-- 문서(README.md, 이 README.ko.md, `skills/*/references/*.md`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 문서(README.md, 이 README.ko.md, `skills/*/references/*.md`, `chat/*.md`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - 예외: `skills/customer-value-map/references/canvas-guide.md`는 Business Model Canvas(Strategyzer.com, CC BY-SA)를 바탕으로 한 변형이므로 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)입니다.
 
 출처와 상표 고지는 [NOTICE](NOTICE), 절별 출처 표는 [SOURCES.md](SOURCES.md)에 있습니다(둘 다 영어).
